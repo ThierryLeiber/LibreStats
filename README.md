@@ -16,11 +16,11 @@
   <a href="README-fr.md">Version française</a>
 </p>
 
-**[Download LibreStats.oxt · 0.2.0 alpha 6.7](https://github.com/ThierryLeiber/LibreStats/releases/download/v0.2.0-alpha6.7/LibreStats.oxt)**
+**[Download LibreStats.oxt · 0.2.0 alpha 6.7](https://raw.githubusercontent.com/ThierryLeiber/LibreStats/refs/tags/v0.2.0-alpha6.7/downloads/LibreStats.oxt)**
 
 Open the OXT in LibreOffice, confirm installation and fully restart LibreOffice. In Calc, open the setup wizard from the LibreStats menu or use **Extension → Settings**. Try **Cluster** with the demo data.
 
-**[Excel 2019 64-bit for Windows · alpha 5 ZIP](https://github.com/ThierryLeiber/LibreStats/releases/download/v0.2.0-alpha6.7/LibreStats-Excel-alpha5.zip)**
+**[Excel 2019 64-bit for Windows · alpha 5 ZIP](https://raw.githubusercontent.com/ThierryLeiber/LibreStats/refs/tags/v0.2.0-alpha6.7/downloads/LibreStats-Excel-alpha5.zip)**
 
 Extract the entire archive to a permanent local folder. Install 64-bit Python 3.12 with the py launcher and Tcl/Tk. Open `Exemple.xlsx`, select `A1:C13` and run `LibreStats.cmd`. Enter **O** to install dependencies. Cancel the Ward dialog. For automatic ribbon loading, choose **Developer → Excel Add-ins → Browse**, select `LibreStats.xlam`, decline copying and check LibreStats. Review the unsigned add-in before enabling it. Keep Excel’s global protections in place. Try Ward with three clusters.
 
