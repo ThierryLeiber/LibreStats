@@ -5,8 +5,13 @@ import math
 import sys
 import io
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'src'))
+folder = Path(__file__).resolve().parent
+engine = folder / 'moteur.zip'
+if not engine.is_file():
+    engine = folder.parent / 'src'
+    if not (engine / 'librestats/core/clustering.py').is_file():
+        raise SystemExit("Moteur LibreStats absent. Utilisez Extraire tout et gardez moteur.zip a cote de ward.py.")
+sys.path.insert(0, str(engine))
 from librestats.core.clustering import calcul
 
 
@@ -102,13 +107,43 @@ def report(rows, k, destination):
     book.save(destination)
 
 
-def excel():
+def next_name(names):
+    used = {name.casefold() for name in names}
+    base = "LibreStats_Ward"
+    name = base
+    number = 1
+    while name.casefold() in used:
+        number += 1
+        name = f"{base}_{number}"
+    return name
+
+
+def append_report(target, source):
+    sheets = target.api.Sheets
+    count = sheets.Count
+    name = next_name(sheets.Item(i).Name for i in range(1, count+1))
+    source.sheets[0].api.Copy(After=sheets.Item(count))
+    result = sheets.Item(count+1)
+    result.Name = name
+    target.activate()
+    result.Activate()
+
+
+def excel(args):
     import xlwings as xw
     import tempfile
-    app = xw.apps.active
-    if app is None or len(app.books) == 0:
-        raise ValueError("Ouvrez Excel avec votre classeur de données, puis relancez LibreStats.")
-    selected = app.selection
+    if args:
+        pid, book, sheet, address = args
+        app = xw.apps[int(pid)]
+        selected = app.books[book].sheets[sheet].range(address)
+    else:
+        app = xw.apps.active
+        if app is None or len(app.books) == 0:
+            raise ValueError("Ouvrez Excel avec votre classeur de données, puis relancez LibreStats.")
+        selected = app.selection
+    target = selected.sheet.book
+    if target.api.ProtectStructure or target.api.ReadOnly:
+        raise ValueError("Classeur protégé ou en lecture seule. Utilisez une copie modifiable.")
     if selected.api.Areas.Count != 1 or selected.rows.count < 4 or selected.columns.count < 3 or selected.rows.count > 2001 or selected.columns.count > 101:
         raise ValueError("Sélectionnez un seul rectangle de 2 000 lignes de données et 100 variables maximum.")
     rows = selected.options(ndim=2, err_to_str=True).value
@@ -118,17 +153,20 @@ def excel():
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp)/'LibreStats_Ward.xlsx'
         report(rows, k, path)
+        # Avoid collisions with a workbook already open in this instance.
+        path = path.rename(path.with_name(f"Ward_{path.parent.name}.xlsx"))
         source = app.books.open(str(path), update_links=False, read_only=True)
         try:
-            # Excel creates a new unsaved workbook containing only this sheet.
-            source.sheets[0].api.Copy()
+            append_report(target, source)
         finally:
             source.close()
 
 
 if __name__ == '__main__':
     try:
-        excel()
+        excel(sys.argv[1:])
     except Exception as exc:
         print("LibreStats :", exc)
+        if sys.argv[1:]:
+            input("Entrée pour fermer...")
         sys.exit(1)
