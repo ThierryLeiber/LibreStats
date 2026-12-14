@@ -11,6 +11,7 @@ here = Path(__file__).resolve().parent
 from xml.etree import ElementTree as ET
 sys.path.insert(0,str(here.parent/'src'))
 from analyses import groups
+from ribbon_icons import embed
 
 root = ET.Element("customUI",xmlns="http://schemas.microsoft.com/office/2006/01/customui")
 tabs = ET.SubElement(ET.SubElement(root,"ribbon"),"tabs")
@@ -19,11 +20,11 @@ for key,methods in groups.items():
     label = {"Facteurs":"Analyses factorielles","Regression":"Régressions"}.get(key,key)
     group = ET.SubElement(tab,"group",id="LS"+key,label=label)
     if key=='Tests':
-        group = ET.SubElement(group,"menu",id="testsMenu",label="Tests statistiques",size="large",imageMso="ChartInsert")
+        group = ET.SubElement(group,"menu",id="testsMenu",label="Tests statistiques",size="large",image="iconTests")
     for name,title in methods.items():
         button=ET.SubElement(group,"button",id=name,label=title,onAction="AnalyseClick")
         if key!='Tests':
-            button.set("imageMso","ChartInsert")
+            button.set("image","icon"+name)
             if name in ('Ward','Stats','ACP','OLS'):
                 button.set("size","large")
 ui = ET.tostring(root,encoding='utf-8')
@@ -49,11 +50,13 @@ main()
         for name in src.namelist():
             data = src.read(name)
             if name == '[Content_Types].xml':
+                data = data.replace(b"</Types>", b'<Default Extension="png" ContentType="image/png"/></Types>')
                 data = data.replace(b'excel.sheet.macroEnabled', b'excel.addin.macroEnabled')
             if name == '_rels/.rels':
                 data = data.replace(b'</Relationships>', b'<Relationship Id="rIdUI" Type="http://schemas.microsoft.com/office/2006/relationships/ui/extensibility" Target="customUI/customUI.xml"/></Relationships>')
             out.writestr(name,data)
         out.writestr('customUI/customUI.xml',ui)
+        embed(out)
 
 # Compare the actual embedded macro to the source before packaging.
 from oletools.olevba import VBA_Parser
