@@ -1,5 +1,3 @@
-**[LibreStats Excel 2019 · Alpha 5](excel/README.md)**
-
 <p align="center">
   <img src="assets/icons/librestats.svg" width="100" alt="Logo LibreStats">
 </p>
@@ -18,7 +16,13 @@
   <a href="README.md">English version</a>
 </p>
 
-**[Télécharger LibreStats.oxt · 0.2.0 alpha 6.7](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
+**[Télécharger LibreStats.oxt · 0.2.0 alpha 6.7](https://github.com/ThierryLeiber/LibreStats/releases/download/v0.2.0-alpha6.7/LibreStats.oxt)**
+
+Ouvrez le fichier OXT avec LibreOffice, confirmez l’installation et redémarrez complètement LibreOffice. Dans Calc, ouvrez **LibreStats → Environnement scientifique → Assistant de configuration** ou utilisez **Extension → Configuration**. Testez le menu **Classer** avec les données de démonstration.
+
+**[Excel 2019 64 bits pour Windows · ZIP alpha 5](https://github.com/ThierryLeiber/LibreStats/releases/download/v0.2.0-alpha6.7/LibreStats-Excel-alpha5.zip)** · [Guide détaillé](excel/README.md)
+
+Extrayez toute l’archive dans un dossier permanent. Installez Python 3.12 64 bits avec le lanceur py et Tcl/Tk. Ouvrez `Exemple.xlsx`, sélectionnez `A1:C13` et lancez `LibreStats.cmd` pour installer les bibliothèques. Pour charger le ruban à chaque démarrage, sélectionnez **Développeur → Compléments Excel → Parcourir**, puis `LibreStats.xlam`. Gardez le complément non signé avec les autres fichiers et conservez les protections globales d’Excel.
 
 Dans **Extension**, cliquez sur une icône ou son nom pour ouvrir les commandes. **Configuration** permet aussi de réafficher la barre de menus. Aucun réglage préalable. Si la barre séparée reste visible, décochez **Affichage → Barres d’outils → LibreStats**. La personnalisation de l’onglet dédié décrite ci-dessous est facultative et incompatible avec LibreOffice 26.8.
 
@@ -32,7 +36,7 @@ Le bandeau Calc regroupe les 39 commandes du menu classique sous six boutons. Po
 
 [Aperçu dans Calc](docs/Calc-alpha6.png) · [Revenir à l’alpha4](https://github.com/ThierryLeiber/LibreStats/raw/refs/tags/v0.2.0-alpha4/downloads/LibreStats.oxt)
 
-![Version](https://img.shields.io/badge/version-0.2.0--alpha.6-blue)
+![Version](https://img.shields.io/badge/version-0.2.0--alpha.6.7-blue)
 ![Python](https://img.shields.io/badge/language-Python-blue)
 ![Status](https://img.shields.io/badge/status-experimental-orange)
 
@@ -89,7 +93,7 @@ Python peuvent converger vers des optima locaux différents.
 
 ## Version actuelle
 
-**LibreStats 0.2.0 alpha 6 — version expérimentale**
+**LibreStats 0.2.0 alpha 6.7 — version expérimentale**
 
 ### Sélection directe dans Calc
 
@@ -156,7 +160,7 @@ disponibles, les tests peuvent également être exécutés avec :
 
 ## Validation scientifique
 
-La version actuelle comporte 203 tests automatisés couvrant
+La version actuelle comporte 212 tests automatisés couvrant
 les moteurs numériques, les méthodes statistiques,
 la production de rapports et certains aspects de sécurité.
 

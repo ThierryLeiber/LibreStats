@@ -1,6 +1,6 @@
 # LibreStats pour Excel 2019 64 bits · alpha 5
 
-[Télécharger le ZIP pour Windows](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats-Excel-alpha5.zip)
+[Télécharger le ZIP pour Windows](https://github.com/ThierryLeiber/LibreStats/releases/download/v0.2.0-alpha6.7/LibreStats-Excel-alpha5.zip)
 
 ## Mise à jour du pilote Ward
 

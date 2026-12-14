@@ -1,5 +1,3 @@
-**[LibreStats Excel 2019 · Alpha 5](excel/README.md)**
-
 <p align="center">
   <img src="assets/icons/librestats.svg" width="100" alt="LibreStats logo">
 </p>
@@ -18,7 +16,13 @@
   <a href="README-fr.md">Version française</a>
 </p>
 
-**[Download LibreStats.oxt · 0.2.0 alpha 6.7](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
+**[Download LibreStats.oxt · 0.2.0 alpha 6.7](https://github.com/ThierryLeiber/LibreStats/releases/download/v0.2.0-alpha6.7/LibreStats.oxt)**
+
+Open the OXT in LibreOffice, confirm installation and fully restart LibreOffice. In Calc, open the setup wizard from the LibreStats menu or use **Extension → Settings**. Try **Cluster** with the demo data.
+
+**[Excel 2019 64-bit for Windows · alpha 5 ZIP](https://github.com/ThierryLeiber/LibreStats/releases/download/v0.2.0-alpha6.7/LibreStats-Excel-alpha5.zip)**
+
+Extract the entire archive to a permanent local folder. Install 64-bit Python 3.12 with the py launcher and Tcl/Tk. Open `Exemple.xlsx`, select `A1:C13` and run `LibreStats.cmd`. Enter **O** to install dependencies. Cancel the Ward dialog. For automatic ribbon loading, choose **Developer → Excel Add-ins → Browse**, select `LibreStats.xlam`, decline copying and check LibreStats. Review the unsigned add-in before enabling it. Keep Excel’s global protections in place. Try Ward with three clusters.
 
 In **Extension**, click an icon or its label to open its commands. **Settings** also restores the menu bar. No setup is required. Hide any separate toolbar under **View → Toolbars → LibreStats**. The optional dedicated tab described below is incompatible with LibreOffice 26.8.
 
@@ -30,7 +34,7 @@ The Calc toolbar groups all 39 classic menu commands under six buttons. Show it 
 
 [Calc preview](docs/Calc-alpha6.png) · [Download alpha 4](https://github.com/ThierryLeiber/LibreStats/raw/refs/tags/v0.2.0-alpha4/downloads/LibreStats.oxt)
 
-![Version](https://img.shields.io/badge/version-0.2.0--alpha.6-blue)
+![Version](https://img.shields.io/badge/version-0.2.0--alpha.6.7-blue)
 ![Python](https://img.shields.io/badge/language-Python-blue)
 ![Status](https://img.shields.io/badge/status-experimental-orange)
 
@@ -86,7 +90,7 @@ can select different local optima because their initializations and algorithms d
 
 ## Current release
 
-**LibreStats 0.2.0 alpha 6 — experimental**
+**LibreStats 0.2.0 alpha 6.7 — experimental**
 
 ### Direct selection in Calc
 
@@ -139,7 +143,7 @@ Since alpha 6.5 menus and buttons use a filename-independent UNO service.
 
 ## Scientific validation
 
-The current development version includes 203 automated tests
+The current development version includes 212 automated tests
 covering numerical engines, statistical methods, report
 generation and selected security checks.
 
