@@ -18,7 +18,7 @@
   <a href="README-fr.md">Version française</a>
 </p>
 
-**[Download LibreStats.oxt · 0.2.0 alpha 6.6](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
+**[Download LibreStats.oxt · 0.2.0 alpha 6.7](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
 
 In **Extension**, click an icon or its label to open its commands. **Settings** also restores the menu bar. No setup is required. Hide any separate toolbar under **View → Toolbars → LibreStats**. The optional dedicated tab described below is incompatible with LibreOffice 26.8.
 

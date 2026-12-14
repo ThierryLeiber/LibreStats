@@ -18,7 +18,7 @@
   <a href="README.md">English version</a>
 </p>
 
-**[Télécharger LibreStats.oxt · 0.2.0 alpha 6.6](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
+**[Télécharger LibreStats.oxt · 0.2.0 alpha 6.7](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
 
 Dans **Extension**, cliquez sur une icône ou son nom pour ouvrir les commandes. **Configuration** permet aussi de réafficher la barre de menus. Aucun réglage préalable. Si la barre séparée reste visible, décochez **Affichage → Barres d’outils → LibreStats**. La personnalisation de l’onglet dédié décrite ci-dessous est facultative et incompatible avec LibreOffice 26.8.
 

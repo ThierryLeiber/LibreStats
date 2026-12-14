@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "librestats"
-version = "0.2.0a6.post6"
+version = "0.2.0a6.post7"
 description = "Statistics, data analysis and optimization for LibreOffice Calc"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26", "scipy>=1.11", "scikit-learn>=1.3"]

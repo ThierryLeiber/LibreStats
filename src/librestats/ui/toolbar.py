@@ -6,6 +6,14 @@ from librestats.registry import GROUPS, dispatch
 from librestats.ui.i18n import ui_language
 
 
+def tab_position(index, height, sections, language):
+    # The button row occupies the lower two thirds of the tab strip.
+    # Estimate label widths in UI pixels for both supported languages.
+    column = 1 if language == "fr" else 2
+    width = sum(48 + 6 * len(row[column]) for row in sections[:index])
+    return 6 + width, -max(0, min(height, 240) // 3 - 15)
+
+
 def show(context, key):
     import uno
     sections = json.loads(Path(__file__).parents[1].joinpath("toolbar.json").read_text(encoding="utf-8"))
@@ -29,7 +37,19 @@ def show(context, key):
     frame = context.getDocument().CurrentController.Frame
     parent = frame.ContainerWindow
     rect = uno.createUnoStruct("com.sun.star.awt.Rectangle")
-    rect.X, rect.Y = 20+index*30, 80
+    # PopupMenu uses the client area below the NotebookBar as its origin.
+    # Calc exposes the pane, but not individual NotebookBar item bounds.
+    height = 0
+    try:
+        root = parent.AccessibleContext
+        pane = frame.ComponentWindow.AccessibleContext
+        height = pane.LocationOnScreen.Y - root.LocationOnScreen.Y
+        menu = root.getAccessibleChild(0).AccessibleContext
+        if menu.AccessibleRole == uno.getConstantByName("com.sun.star.accessibility.AccessibleRole.MENU_BAR"):
+            height -= menu.Size.Height
+    except Exception:
+        pass
+    rect.X, rect.Y = tab_position(index, height, sections, language)
     bar = frame.LayoutManager.getElement("private:resource/toolbar/addon_org.librestats.extension")
     if bar and frame.LayoutManager.isElementVisible(bar.ResourceURL):
         window = bar.getRealInterface()

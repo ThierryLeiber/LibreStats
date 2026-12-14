@@ -37,3 +37,13 @@ def test_toolbar(tmp_path):
                 assert z.read(path).startswith(b'\x89PNG')
         state = ET.fromstring(z.read('CalcWindowState.xcu'))
         assert any(n.get(oor)=='private:resource/toolbar/addon_'+build.__globals__['ID'] for n in state.iter('node'))
+
+
+def test_tab_positions():
+    from librestats.ui.toolbar import tab_position
+    sections = json.loads((Path(__file__).parents[1]/"src/librestats/toolbar.json").read_text())
+    for height in (93, 128):
+        positions = [tab_position(i, height, sections, "fr") for i in range(6)]
+        for (x, y), (left, right) in zip(positions, [(0,80),(90,163),(170,240),(250,322),(330,387),(395,491)]):
+            assert left <= x <= right
+            assert -height / 3 < y < 0
