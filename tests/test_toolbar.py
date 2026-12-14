@@ -20,7 +20,13 @@ def test_toolbar(tmp_path):
         assert all("LibreStats.oxt|" not in value for value in values)
         assert "Scripts/python/Command.py" in z.namelist()
         notebook=next(n for n in addons.iter("node") if n.get(oor)=="OfficeNotebookBar")
-        assert len(notebook[0])==len(sections)
+        assert len(notebook[0]) == 2 * len(sections)
+        for i, (key, fr, en, _) in enumerate(sections):
+            for offset, prefix, style in [(0, "toolbar_", "Icon"), (1, "caption_", "Text")]:
+                props = {n.get(oor): [v.text for v in n] for n in notebook[0][2*i+offset]}
+                assert props["Style"] == [style]
+                assert props["URL"] == ["service:org.librestats.Command?" + prefix + key]
+                assert set(props["Title"]) == {fr+" ▾", en+" ▾"}
         for key,fr,en,_ in sections:
             assert f'def toolbar_{key}(' in macro
             assert fr+' ▾' in values and en+' ▾' in values

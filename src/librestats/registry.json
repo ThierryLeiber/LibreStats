@@ -272,8 +272,8 @@
     "commands": [
       {
         "id": "extension_labels",
-        "fr": "Extension — texte sous les icônes (activer ou retirer)…",
-        "en": "Extension — toggle labels below icons…"
+        "fr": "Restaurer la disposition antérieure à l’alpha 6.5…",
+        "en": "Restore layout from before alpha 6.5…"
       },
       {
         "id": "scientific_setup",

@@ -18,11 +18,11 @@
   <a href="README.md">English version</a>
 </p>
 
-**[Télécharger LibreStats.oxt · 0.2.0 alpha 6.5](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
+**[Télécharger LibreStats.oxt · 0.2.0 alpha 6.6](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
 
-[Aperçu de la disposition avec libellés](docs/Calc-extension-texte.png) — Dans Extension, cliquez sur les curseurs puis sur **Extension — texte sous les icônes**. Confirmez puis relancez LibreOffice. Cette option masque la barre séparée et personnalise tout l’onglet Extension du profil Calc, y compris les autres extensions. Elle remplace la personnalisation de l’onglet dédié. Répétez la commande pour restaurer la disposition sauvegardée avant une désinstallation ou un changement de version de LibreOffice.
+Dans **Extension**, cliquez sur une icône ou son nom pour ouvrir les commandes. **Configuration** permet aussi de réafficher la barre de menus. Aucun réglage préalable. Si la barre séparée reste visible, décochez **Affichage → Barres d’outils → LibreStats**. La personnalisation de l’onglet dédié décrite ci-dessous est facultative et incompatible avec LibreOffice 26.8.
 
-**[Accès direct dans l’onglet Extension](docs/Calc-extension.png)** — Après redémarrage, utilisez les six icônes LibreStats de gauche à droite pour Explorer, Classer, Facteurs, Modèles, Tests et Configuration. La dernière (curseurs) permet aussi d’afficher ou masquer la barre de menus. La barre séparée est masquée par défaut sur un nouveau profil. L’onglet dédié reste facultatif.
+![LibreStats](docs/Calc-extension-66.png)
 
 **[Onglet LibreStats dans Calc](docs/Calc-onglet.png)** — En mode Onglets, cliquez sur **Configuration → Ajouter ou retirer l’onglet LibreStats…** dans l’onglet Extension. Vous pouvez aussi utiliser le menu classique **LibreStats → Environnement scientifique**. Confirmez puis quittez entièrement LibreOffice et relancez Calc.
 

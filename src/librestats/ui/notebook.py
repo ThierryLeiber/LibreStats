@@ -167,9 +167,9 @@ def configure_tab(mode="tab"):
                 tr("Ajouter l’onglet LibreStats au profil Calc et masquer la barre séparée ? Une copie de votre interface sera conservée si elle existe.",
                    "Add the LibreStats tab to your Calc profile and hide the separate toolbar? An existing custom interface will be backed up."))
         if mode=="labels":
-            text = (tr("Restaurer la présentation précédente ?", "Restore the previous layout?") if remove else
-                    tr("Centrer les icônes au-dessus des textes dans l’onglet Extension et masquer la barre LibreStats séparée ? Cela concerne aussi les autres extensions de cet onglet.",
-                       "Center icons above labels in the Extension tab and hide the separate LibreStats toolbar? This also styles other extensions in that tab."))
+            if not remove:
+                return _message(tr("Aucune disposition alpha 6.5 à restaurer.", "No alpha 6.5 layout to restore."))
+            text = tr("Restaurer la présentation précédente ?", "Restore the previous layout?")
         if saved and not remove:
             text += tr(" Cette option remplacera la personnalisation LibreStats précédente.", " This replaces the previous LibreStats layout.")
         box = win.Toolkit.createMessageBox(win,QUERYBOX,BUTTONS_YES_NO|DEFAULT_BUTTON_NO,'LibreStats',text)

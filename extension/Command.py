@@ -21,7 +21,7 @@ class Command(unohelper.Base, XJobExecutor):
             return
         from librestats.runtime import configure
         configure()
-        if command.startswith("toolbar_"):
+        if command.startswith(("toolbar_", "caption_")):
             from librestats.ui.toolbar import show
             return show(self, command[8:])
         from librestats.registry import dispatch
