@@ -1,0 +1,285 @@
+[
+  {
+    "module": "descriptive",
+    "fr": "Statistiques descriptives",
+    "en": "Descriptive statistics",
+    "commands": [
+      {
+        "id": "descriptives",
+        "fr": "Statistiques et corrélations",
+        "en": "Statistics and correlations"
+      }
+    ]
+  },
+  {
+    "module": "exploration",
+    "fr": "Exploration et qualité des données",
+    "en": "Exploration and data quality",
+    "commands": [
+      {
+        "id": "qualite_donnees",
+        "fr": "Qualité des données…",
+        "en": "Data quality…"
+      },
+      {
+        "id": "exploration",
+        "fr": "Corrélations, nuages et valeurs atypiques…",
+        "en": "Correlations, scatter plots and outliers…"
+      },
+      {
+        "id": "correlations_partielles",
+        "fr": "Corrélations partielles…",
+        "en": "Partial correlations…"
+      }
+    ]
+  },
+  {
+    "module": "inference",
+    "fr": "Tests statistiques",
+    "en": "Statistical tests",
+    "commands": [
+      {
+        "id": "tests",
+        "fr": "Choisir un test…",
+        "en": "Choose a test…"
+      }
+    ]
+  },
+  {
+    "module": "factorial",
+    "fr": "Analyse multidimensionnelle",
+    "en": "Multivariate analysis",
+    "commands": [
+      {
+        "id": "acp",
+        "fr": "ACP…",
+        "en": "PCA…"
+      },
+      {
+        "id": "afc",
+        "fr": "AFC…",
+        "en": "CA…"
+      },
+      {
+        "id": "acm",
+        "fr": "ACM…",
+        "en": "MCA…"
+      }
+    ]
+  },
+  {
+    "module": "multivariate",
+    "fr": "Analyses factorielles avancées",
+    "en": "Advanced factor analysis",
+    "commands": [
+      {
+        "id": "afdm",
+        "fr": "AFDM (données mixtes)…",
+        "en": "FAMD (mixed data)…"
+      },
+      {
+        "id": "afm",
+        "fr": "AFM quantitative…",
+        "en": "Quantitative MFA…"
+      },
+      {
+        "id": "afe",
+        "fr": "Analyse factorielle exploratoire…",
+        "en": "Exploratory factor analysis…"
+      }
+    ]
+  },
+  {
+    "module": "clustering",
+    "fr": "Classification",
+    "en": "Clustering",
+    "commands": [
+      {
+        "id": "dialogue_kmeans",
+        "fr": "K-means…",
+        "en": "K-means…"
+      },
+      {
+        "id": "dialogue_cah",
+        "fr": "CAH…",
+        "en": "Hierarchical clustering…"
+      },
+      {
+        "id": "comparer",
+        "fr": "Comparaison des partitions…",
+        "en": "Compare partitions…"
+      }
+    ]
+  },
+  {
+    "module": "cluster_extra",
+    "fr": "Classification avancée et MDS",
+    "en": "Advanced clustering and MDS",
+    "commands": [
+      {
+        "id": "classification_mixte",
+        "fr": "K-medoids / Gower / CAH…",
+        "en": "K-medoids / Gower / hierarchical…"
+      },
+      {
+        "id": "densite",
+        "fr": "DBSCAN…",
+        "en": "DBSCAN…"
+      },
+      {
+        "id": "classification_acp",
+        "fr": "Classification sur ACP (HCPC)…",
+        "en": "Hierarchical clustering on PCs…"
+      },
+      {
+        "id": "stabilite",
+        "fr": "Stabilité des partitions…",
+        "en": "Cluster stability…"
+      },
+      {
+        "id": "mds",
+        "fr": "MDS sur les données…",
+        "en": "MDS from data…"
+      },
+      {
+        "id": "mds_matrice",
+        "fr": "MDS sur matrice de dissimilarités…",
+        "en": "MDS from dissimilarity matrix…"
+      }
+    ]
+  },
+  {
+    "module": "regression",
+    "fr": "Régression et modélisation",
+    "en": "Regression and modeling",
+    "commands": [
+      {
+        "id": "regression",
+        "fr": "Régression linéaire…",
+        "en": "Linear regression…"
+      },
+      {
+        "id": "conjointe",
+        "fr": "Analyse conjointe…",
+        "en": "Conjoint analysis…"
+      },
+      {
+        "id": "regression_non_lineaire",
+        "fr": "Régression non linéaire…",
+        "en": "Nonlinear regression…"
+      }
+    ]
+  },
+  {
+    "module": "models",
+    "fr": "Modèles et prédiction",
+    "en": "Models and prediction",
+    "commands": [
+      {
+        "id": "logistique",
+        "fr": "Régression logistique binaire…",
+        "en": "Binary logistic regression…"
+      },
+      {
+        "id": "poisson",
+        "fr": "Régression de Poisson…",
+        "en": "Poisson regression…"
+      },
+      {
+        "id": "regression_predictive",
+        "fr": "Ridge / Lasso / PLS et validation croisée…",
+        "en": "Ridge / Lasso / PLS and cross-validation…"
+      }
+    ]
+  },
+  {
+    "module": "marketing",
+    "fr": "Questionnaires et marketing",
+    "en": "Questionnaires and marketing",
+    "commands": [
+      {
+        "id": "echelles_likert",
+        "fr": "Échelles de Likert…",
+        "en": "Likert scales…"
+      }
+    ]
+  },
+  {
+    "module": "quality",
+    "fr": "Statistique industrielle et qualité",
+    "en": "Industrial statistics and quality",
+    "commands": [
+      {
+        "id": "cartes_imr",
+        "fr": "Cartes I–MR et capabilité…",
+        "en": "I–MR charts and capability…"
+      },
+      {
+        "id": "cartes_xbar",
+        "fr": "Cartes Xbar–R et capabilité…",
+        "en": "Xbar–R charts and capability…"
+      },
+      {
+        "id": "diagramme_pareto",
+        "fr": "Diagramme de Pareto…",
+        "en": "Pareto chart…"
+      },
+      {
+        "id": "plan_factoriel",
+        "fr": "Plan factoriel complet 2^k…",
+        "en": "Full 2^k factorial design…"
+      },
+      {
+        "id": "anova_factorielle",
+        "fr": "ANOVA factorielle équilibrée…",
+        "en": "Balanced factorial ANOVA…"
+      }
+    ]
+  },
+  {
+    "module": "optimization",
+    "fr": "Optimisation",
+    "en": "Optimization",
+    "commands": [
+      {
+        "id": "solveur",
+        "fr": "Solveur local sous contraintes…",
+        "en": "Local constrained solver…"
+      }
+    ]
+  },
+  {
+    "module": "examples",
+    "fr": "Configuration",
+    "en": "Configuration",
+    "commands": [
+      {
+        "id": "exemple",
+        "fr": "Données de démonstration",
+        "en": "Example data"
+      },
+      {
+        "id": "diagnostic",
+        "fr": "Diagnostic / À propos",
+        "en": "Diagnostics / About"
+      }
+    ]
+  },
+  {
+    "module": "setup",
+    "fr": "Environnement scientifique",
+    "en": "Scientific environment",
+    "commands": [
+      {
+        "id": "scientific_setup",
+        "fr": "Assistant de configuration…",
+        "en": "Setup wizard…"
+      },
+      {
+        "id": "manage_runtime",
+        "fr": "Localiser / réparer / supprimer…",
+        "en": "Locate / repair / remove…"
+      }
+    ]
+  }
+]

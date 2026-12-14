@@ -1,0 +1,71 @@
+"""Build a reproducible OXT from the registry. Run with ordinary Python 3.10+."""
+from pathlib import Path
+import json, zipfile, xml.etree.ElementTree as ET
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "src" / "librestats"
+VERSION = "0.2.0a4"
+EXT_VERSION = "0.2.0.4"
+ID = "org.librestats.extension"
+OOR = "http://openoffice.org/2001/registry"
+XML = "http://www.w3.org/XML/1998/namespace"
+MAN = "http://openoffice.org/2001/manifest"
+DESC = "http://openoffice.org/extensions/description/2006"
+ET.register_namespace("oor", OOR)
+ET.register_namespace("manifest", MAN)
+
+def attr(ns, key): return "{" + ns + "}" + key
+
+def xml(el):
+    ET.indent(el, space="  ")
+    return ET.tostring(el, encoding="utf-8", xml_declaration=True)
+
+def node(parent, name, replace=False):
+    props = {attr(OOR,"name"):name}
+    if replace: props[attr(OOR,"op")] = "replace"
+    return ET.SubElement(parent,"node",props)
+
+def prop(parent,name,value,fr=None):
+    p=ET.SubElement(parent,"prop",{attr(OOR,"name"):name})
+    ET.SubElement(p,"value").text=value
+    if fr is not None:
+        ET.SubElement(p,"value",{attr(XML,"lang"):"fr"}).text=fr
+        ET.SubElement(p,"value",{attr(XML,"lang"):"en-US"}).text=value
+
+def build(output=None):
+    groups=json.loads((SRC/"registry.json").read_text(encoding="utf-8"))
+    a=ET.Element(attr(OOR,"component-data"),{attr(OOR,"name"):"Addons",attr(OOR,"package"):"org.openoffice.Office"})
+    top=node(node(node(a,"AddonUI"),"OfficeMenuBar"),ID,True)
+    prop(top,"Title","LibreStats"); prop(top,"Context","com.sun.star.sheet.SpreadsheetDocument")
+    sub=node(top,"Submenu")
+    bridge='"""Generated LibreOffice macro bridge."""\nfrom librestats.runtime import configure\nconfigure()\nfrom librestats.registry import dispatch\n'
+    commands=[]
+    for i,g in enumerate(groups):
+        section=node(sub,f"g{i:03}",True);prop(section,"Title",g['en'],g['fr']);prop(section,"Context","com.sun.star.sheet.SpreadsheetDocument")
+        items=node(section,"Submenu")
+        for j,c in enumerate(g['commands']):
+            name=c['id']; assert name.isidentifier() and name not in commands
+            commands.append(name)
+            item=node(items,f"m{j:03}",True);prop(item,"Title",c['en'],c['fr']);prop(item,"Target","_self")
+            prop(item,"URL",f"vnd.sun.star.script:LibreStats.oxt|Scripts|python|LibreStats.py${name}?language=Python&location=user:uno_packages")
+            prop(item,"Context","com.sun.star.sheet.SpreadsheetDocument")
+            bridge+=f"\ndef {name}(*args):\n    return dispatch(XSCRIPTCONTEXT, {name!r})\n"
+    bridge+='\ng_exportedScripts = ('+', '.join(commands)+',)\n'
+    man=ET.Element(attr(MAN,"manifest"))
+    for path,kind in [("Addons.xcu","application/vnd.sun.star.configuration-data"),("Scripts/python/","application/vnd.sun.star.framework-script")]:
+        ET.SubElement(man,attr(MAN,"file-entry"),{attr(MAN,"full-path"):path,attr(MAN,"media-type"):kind})
+    d=ET.Element("description",{"xmlns":DESC});ET.SubElement(d,"identifier",{"value":ID});ET.SubElement(d,"version",{"value":EXT_VERSION}); dn=ET.SubElement(d,"display-name");ET.SubElement(dn,"name",{"lang":"en"}).text="LibreStats 0.2.0 alpha 4"
+    icon=ET.SubElement(d,"icon"); ET.SubElement(icon,"default",{"{http://www.w3.org/1999/xlink}href":"icons/librestats-42.png"})
+    files={"Addons.xcu":xml(a),"META-INF/manifest.xml":xml(man),"description.xml":xml(d),"Scripts/python/LibreStats.py":bridge.encode()}
+    files["icons/librestats-42.png"]=(ROOT/"assets/icons/librestats-42.png").read_bytes()
+    files["icons/librestats.svg"]=(ROOT/"assets/icons/librestats.svg").read_bytes()
+    for p in sorted(SRC.rglob("*")):
+        if p.is_file() and p.suffix in (".py",".json"):
+            files["Scripts/python/pythonpath/librestats/"+p.relative_to(SRC).as_posix()]=p.read_bytes()
+    output=Path(output or ROOT/"dist"/"LibreStats.oxt");output.parent.mkdir(parents=True,exist_ok=True)
+    if output.name != "LibreStats.oxt": raise ValueError("Keep the installed name LibreStats.oxt (macro URI).")
+    with zipfile.ZipFile(output,"w",compression=zipfile.ZIP_DEFLATED) as z:
+        for path,data in sorted(files.items()):
+            info=zipfile.ZipInfo(path,(2020,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;z.writestr(info,data)
+    print(output)
+    return output
+if __name__ == "__main__": build()
