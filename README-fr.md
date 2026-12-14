@@ -18,7 +18,7 @@
   <a href="README.md">English version</a>
 </p>
 
-**[Télécharger LibreStats.oxt · 0.2.0 alpha 6.1](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
+**[Télécharger LibreStats.oxt · 0.2.0 alpha 6.2](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
 
 **[Onglet LibreStats dans Calc](docs/Calc-onglet.png)** — En mode Onglets, cliquez sur **Configuration → Ajouter ou retirer l’onglet LibreStats…** dans la barre LibreStats. Vous pouvez aussi utiliser le menu classique **LibreStats → Environnement scientifique**. Confirmez puis quittez entièrement LibreOffice et relancez Calc.
 

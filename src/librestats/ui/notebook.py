@@ -1,7 +1,7 @@
 """Opt-in Calc NotebookBar profile overlay. Never write to the installation."""
 from pathlib import Path
 import json
-import re
+from xml.parsers import expat
 import hashlib
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
@@ -11,11 +11,38 @@ ICONS = dict(Stats='insertobjectchart', Ward='inserttreecontrol', ACP='diagramax
 REL = Path('soffice.cfg/modules/scalc/ui/notebookbar.ui')
 
 
+def tab_offset(data):
+    """Locate the page paired with ExtensionLabel without rewriting Glade XML."""
+    parser = expat.ParserCreate()
+    stack = []
+    anchors = set()
+
+    def start(tag, attrs):
+        ident = attrs.get("id", "")
+        if ident in ("LibreStatsLabel", "LibreStats Tab", "LibreStatsTools"):
+            raise ValueError("Onglet LibreStats déjà présent dans ce profil. / Tab already present.")
+        if tag == "child" and stack:
+            parent = stack[-1]
+            if attrs.get("type") != "tab":
+                parent["page"] = parser.CurrentByteIndex
+        if tag == "object" and len(stack) >= 2 and stack[-1]["tag"] == "child":
+            parent = stack[-2]
+            if ident in ("Extension Tab", "phbExtension") or (
+                    ident == "ExtensionLabel" and stack[-1]["tab"]):
+                if "page" in parent:
+                    anchors.add(parent["page"])
+        stack.append(dict(tag=tag, tab=attrs.get("type")=="tab"))
+
+    parser.StartElementHandler = start
+    parser.EndElementHandler = lambda tag: stack.pop()
+    parser.Parse(data, True)
+    if len(anchors) != 1:
+        raise ValueError("Onglet Extension introuvable ou ambigu. / Cannot identify Extension tab.")
+    return anchors.pop()
+
+
 def customize(data):
-    src = data.decode('utf-8')
-    match = re.search(r'<child>\s*<object [^>]*id="Extension Tab"',src)
-    if not match or 'id="LibreStatsLabel"' in src:
-        raise ValueError('NotebookBar incompatible.')
+    offset = tab_offset(data)
     sections = json.loads(Path(__file__).parents[1].joinpath('toolbar.json').read_text(encoding='utf-8'))
     buttons = []
     for key, *_ in sections:
@@ -39,7 +66,7 @@ def customize(data):
       <property name="label">LibreStats</property>
     </object><packing><property name="tab_fill">False</property></packing></child>
     '''
-    result = (src[:match.start()]+block+src[match.start():]).encode()
+    result = (data[:offset]+block.encode()+data[offset:])
     ET.fromstring(result)
     return result
 

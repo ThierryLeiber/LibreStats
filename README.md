@@ -18,7 +18,7 @@
   <a href="README-fr.md">Version française</a>
 </p>
 
-**[Download LibreStats.oxt · 0.2.0 alpha 6.1](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
+**[Download LibreStats.oxt · 0.2.0 alpha 6.2](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
 
 **[LibreStats tab in Calc](docs/Calc-onglet.png)** — In Tabbed mode, choose **Settings → Add or remove the LibreStats tab…** on the LibreStats toolbar, confirm and restart LibreOffice. This creates a customized NotebookBar in your profile and hides the separate toolbar. Remove the tab using the same command before uninstalling LibreStats or upgrading LibreOffice. Later layout edits block automatic removal to protect your changes. Tested on Linux with Calc 25.2.
 

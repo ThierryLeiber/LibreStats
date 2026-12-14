@@ -25,3 +25,25 @@ def test_restore_profile(tmp_path, existing):
     if existing:
         assert target.read_bytes()==original+b'  '
     assert template.read_bytes()==original
+
+
+@pytest.mark.parametrize("name", ["Extension Tab", "phbExtension", "renamed"])
+def test_tab_variants(name):
+    from librestats.ui.notebook import customize
+    prefix = '<interface><!-- Édition --><object id="ContextContainer">'.encode()
+    page = f"<child> <!-- page --> <object id='{name}' class='sfxlo-PriorityHBox'/></child>".encode()
+    end = b'<child type="tab"><object id="ExtensionLabel"/></child></object></interface>'
+    result = customize(prefix+page+end)
+    assert result.startswith(prefix+b'<child><object class="sfxlo-PriorityHBox" id="LibreStats Tab">')
+    assert result.endswith(page+end)
+    with pytest.raises(ValueError,match='déjà'):
+        customize(result)
+
+
+def test_unknown_layout_preserves_profile(tmp_path):
+    p = tmp_path/'notebookbar.ui'
+    p.write_bytes(b'<interface/>')
+    with pytest.raises(ValueError,match='introuvable'):
+        toggle(p,p)
+    assert p.read_bytes()==b'<interface/>'
+    assert not p.with_name('librestats-tab.json').exists()
