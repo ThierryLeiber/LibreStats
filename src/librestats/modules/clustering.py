@@ -132,7 +132,7 @@ def _report04(doc,ids,names,X,cfg,r,method, supnames=(), sup=None, orientation="
     def section(title, table):
         if rows: rows.append(('',))
         heads.append(len(rows)); rows.append((title,)); rows.extend(table)
-    section('LibreStats 0.2.0 alpha 4 — '+('K-means' if method=='kmeans' else 'CAH / '+method), [('Paramètre','Valeur'),('n',len(ids)),('p',len(names)),('k',k),('Standardisation','Oui — écart-type corrigé (n-1), convention R' if scale else 'Non — unités originales'),('Variables actives',', '.join(names)),('Variables illustratives',', '.join(supnames))])
+    section('LibreStats 0.2.0 alpha 6 — '+('K-means' if method=='kmeans' else 'CAH / '+method), [('Paramètre','Valeur'),('n',len(ids)),('p',len(names)),('k',k),('Standardisation','Oui — écart-type corrigé (n-1), convention R' if scale else 'Non — unités originales'),('Variables actives',', '.join(names)),('Variables illustratives',', '.join(supnames))])
     if method=='kmeans': rows.extend([('Démarrages',starts),('Itérations max',it),('Graine',seed),('Itérations du meilleur départ',r['iterations'])])
     section('Décomposition de l’inertie',[('Indicateur','Valeur'),('Totale',r['T']),('Intra',r['W']),('Inter',r['T']-r['W']),('Part inter / totale',1-r['W']/r['T']),('Silhouette moyenne',float(sil.mean()))])
     section('Centres — unités originales',[('Classe','Effectif','Inertie intra','Silhouette moyenne',*names)]+[(g+1,int(sum(lab==g)),float(np.sum((Z[lab==g]-centers[g])**2)),float(sil[lab==g].mean()),*map(float,r['original'][g])) for g in range(k)])
@@ -226,7 +226,7 @@ def _dialog(method=None):
     ids,names,raw=dataset.legacy()
     numeric=[all(isinstance(r[j],(int,float)) and math.isfinite(r[j]) for r in raw) for j in range(len(names))]
     roles=['Classification' if x else 'Caractérisation' for x in numeric]
-    add,peer=_make_dialog(d,'LibreStats 0.2.0 alpha 4 — Classification',320,310)
+    add,peer=_make_dialog(d,'LibreStats 0.2.0 alpha 6 — Classification',320,310)
     add('intro','FixedText',8,5,304,12,Label=f'{len(ids)} individus — identifiants sélectionnés ou automatiques')
     methods=('kmeans','ward','single','complete','average')
     add('ml','FixedText',8,22,55,12,Label='Méthode')

@@ -1,0 +1,8 @@
+[
+  ["Stats", "Explorer", "Explore", ["descriptive","exploration","quality"]],
+  ["Ward", "Classer", "Cluster", ["clustering","cluster_extra"]],
+  ["ACP", "Facteurs", "Factors", ["factorial","multivariate"]],
+  ["OLS", "Modèles", "Models", ["regression","models","marketing","optimization"]],
+  ["Tests", "Tests", "Tests", ["inference"]],
+  ["Setup", "Configuration", "Settings", ["setup","examples"]]
+]

@@ -18,9 +18,13 @@
   <a href="README-fr.md">Version française</a>
 </p>
 
-**[Download LibreStats.oxt · 0.2.0 alpha 4](https://github.com/ThierryLeiber/LibreStats/raw/refs/tags/v0.2.0-alpha4/downloads/LibreStats.oxt)**
+**[Download LibreStats.oxt · 0.2.0 alpha 6](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
 
-![Version](https://img.shields.io/badge/version-0.2.0--alpha.4-blue)
+The Calc toolbar groups all 37 classic menu commands under six buttons. Show it under **View → Toolbars → LibreStats**. Open Settings to load sample data, then choose Cluster.
+
+[Calc preview](docs/Calc-alpha6.png) · [Download alpha 4](https://github.com/ThierryLeiber/LibreStats/raw/refs/tags/v0.2.0-alpha4/downloads/LibreStats.oxt)
+
+![Version](https://img.shields.io/badge/version-0.2.0--alpha.6-blue)
 ![Python](https://img.shields.io/badge/language-Python-blue)
 ![Status](https://img.shields.io/badge/status-experimental-orange)
 
@@ -76,7 +80,7 @@ can select different local optima because their initializations and algorithms d
 
 ## Current release
 
-**LibreStats 0.2.0 alpha 4 — experimental**
+**LibreStats 0.2.0 alpha 6 — experimental**
 
 ### Direct selection in Calc
 

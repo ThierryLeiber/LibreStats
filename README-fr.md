@@ -18,9 +18,13 @@
   <a href="README.md">English version</a>
 </p>
 
-**[Télécharger LibreStats.oxt · 0.2.0 alpha 4](https://github.com/ThierryLeiber/LibreStats/raw/refs/tags/v0.2.0-alpha4/downloads/LibreStats.oxt)**
+**[Télécharger LibreStats.oxt · 0.2.0 alpha 6](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
 
-![Version](https://img.shields.io/badge/version-0.2.0--alpha.4-blue)
+Le bandeau Calc regroupe les 37 commandes du menu classique sous six boutons. Pour le retrouver, ouvrez **Affichage → Barres d’outils → LibreStats**. Pour un premier essai, cliquez sur **Configuration → Données de démonstration**, puis sur **Classer → CAH**.
+
+[Aperçu dans Calc](docs/Calc-alpha6.png) · [Revenir à l’alpha4](https://github.com/ThierryLeiber/LibreStats/raw/refs/tags/v0.2.0-alpha4/downloads/LibreStats.oxt)
+
+![Version](https://img.shields.io/badge/version-0.2.0--alpha.6-blue)
 ![Python](https://img.shields.io/badge/language-Python-blue)
 ![Status](https://img.shields.io/badge/status-experimental-orange)
 
@@ -77,7 +81,7 @@ Python peuvent converger vers des optima locaux différents.
 
 ## Version actuelle
 
-**LibreStats 0.2.0 alpha 4 — version expérimentale**
+**LibreStats 0.2.0 alpha 6 — version expérimentale**
 
 ### Sélection directe dans Calc
 
