@@ -18,7 +18,9 @@
   <a href="README.md">English version</a>
 </p>
 
-**[Télécharger LibreStats.oxt · 0.2.0 alpha 6.4](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
+**[Télécharger LibreStats.oxt · 0.2.0 alpha 6.5](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
+
+[Aperçu de la disposition avec libellés](docs/Calc-extension-texte.png) — Dans Extension, cliquez sur les curseurs puis sur **Extension — texte sous les icônes**. Confirmez puis relancez LibreOffice. Cette option masque la barre séparée et personnalise tout l’onglet Extension du profil Calc, y compris les autres extensions. Elle remplace la personnalisation de l’onglet dédié. Répétez la commande pour restaurer la disposition sauvegardée avant une désinstallation ou un changement de version de LibreOffice.
 
 **[Accès direct dans l’onglet Extension](docs/Calc-extension.png)** — Après redémarrage, utilisez les six icônes LibreStats de gauche à droite pour Explorer, Classer, Facteurs, Modèles, Tests et Configuration. La dernière (curseurs) permet aussi d’afficher ou masquer la barre de menus. La barre séparée est masquée par défaut sur un nouveau profil. L’onglet dédié reste facultatif.
 
@@ -26,7 +28,7 @@
 
 Cette option crée une copie personnalisée de la NotebookBar dans votre profil et masque la barre séparée. Avant de désinstaller LibreStats ou de mettre LibreOffice à niveau, retirez l’onglet par la même commande. Si vous modifiez ensuite la disposition, le retrait automatique sera bloqué pour préserver vos modifications. Testé dans Calc 25.2 sous Linux.
 
-Le bandeau Calc regroupe les 38 commandes du menu classique sous six boutons. Pour le retrouver, ouvrez **Affichage → Barres d’outils → LibreStats**. Pour un premier essai, cliquez sur **Configuration → Données de démonstration**, puis sur **Classer → CAH**.
+Le bandeau Calc regroupe les 39 commandes du menu classique sous six boutons. Pour le retrouver, ouvrez **Affichage → Barres d’outils → LibreStats**. Pour un premier essai, cliquez sur **Configuration → Données de démonstration**, puis sur **Classer → CAH**.
 
 [Aperçu dans Calc](docs/Calc-alpha6.png) · [Revenir à l’alpha4](https://github.com/ThierryLeiber/LibreStats/raw/refs/tags/v0.2.0-alpha4/downloads/LibreStats.oxt)
 
@@ -144,7 +146,7 @@ L'extension produite se trouve dans :
 
     dist/LibreStats.oxt
 
-Les menus et boutons utilisent un service UNO indépendant du nom du fichier depuis l’alpha 6.4.
+Les menus et boutons utilisent un service UNO indépendant du nom du fichier depuis l’alpha 6.5.
 
 Sur Debian, lorsque les dépendances système sont déjà
 disponibles, les tests peuvent également être exécutés avec :

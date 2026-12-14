@@ -1,1 +1,1 @@
-__version__ = "0.2.0a6.post4"
+__version__ = "0.2.0a6.post5"

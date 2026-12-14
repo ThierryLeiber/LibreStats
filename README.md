@@ -18,13 +18,15 @@
   <a href="README-fr.md">Version française</a>
 </p>
 
-**[Download LibreStats.oxt · 0.2.0 alpha 6.4](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
+**[Download LibreStats.oxt · 0.2.0 alpha 6.5](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
+
+[Labelled layout preview](docs/Calc-extension-texte.png) — In Extension, click the sliders, choose **Extension — toggle labels below icons**, confirm and restart LibreOffice. This hides the separate toolbar and styles the entire Extension tab in your Calc profile, including other extensions. It replaces the dedicated tab customization. Repeat before uninstalling or upgrading LibreOffice to restore the saved layout.
 
 **[Direct access in the Extension tab](docs/Calc-extension.png)** — Restart Calc. The six icons open Explore, Cluster, Factors, Models, Tests and Settings. Use the sliders icon to toggle the menu bar. The separate toolbar is hidden by default on new profiles. The dedicated tab is optional.
 
 **[LibreStats tab in Calc](docs/Calc-onglet.png)** — In Tabbed mode, choose **Settings → Add or remove the LibreStats tab…** in the Extension tab, confirm and restart LibreOffice. This creates a customized NotebookBar in your profile and hides the separate toolbar. Remove the tab using the same command before uninstalling LibreStats or upgrading LibreOffice. Later layout edits block automatic removal to protect your changes. Tested on Linux with Calc 25.2.
 
-The Calc toolbar groups all 38 classic menu commands under six buttons. Show it under **View → Toolbars → LibreStats**. Open Settings to load sample data, then choose Cluster.
+The Calc toolbar groups all 39 classic menu commands under six buttons. Show it under **View → Toolbars → LibreStats**. Open Settings to load sample data, then choose Cluster.
 
 [Calc preview](docs/Calc-alpha6.png) · [Download alpha 4](https://github.com/ThierryLeiber/LibreStats/raw/refs/tags/v0.2.0-alpha4/downloads/LibreStats.oxt)
 
@@ -133,7 +135,7 @@ The generated extension is:
 
     dist/LibreStats.oxt
 
-Since alpha 6.4 menus and buttons use a filename-independent UNO service.
+Since alpha 6.5 menus and buttons use a filename-independent UNO service.
 
 ## Scientific validation
 

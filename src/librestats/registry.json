@@ -271,6 +271,11 @@
     "en": "Scientific environment",
     "commands": [
       {
+        "id": "extension_labels",
+        "fr": "Extension — texte sous les icônes (activer ou retirer)…",
+        "en": "Extension — toggle labels below icons…"
+      },
+      {
         "id": "scientific_setup",
         "fr": "Assistant de configuration…",
         "en": "Setup wizard…"

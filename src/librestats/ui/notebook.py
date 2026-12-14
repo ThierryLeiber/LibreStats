@@ -71,32 +71,68 @@ def customize(data):
     return result
 
 
-def toggle(template, target):
+def label_extensions(data):
+    """Style Calc's shared extension slot without reserializing the whole UI."""
+    root = ET.fromstring(data)
+    slots = root.findall(".//object[@class='NotebookBarAddonsToolMergePoint']")
+    if len(slots) != 1:
+        raise ValueError("Zone Extension introuvable ou ambiguë. / Cannot identify Extension area.")
+    slot = slots[0]
+    for name,value in [('toolbar_style','both'), ('icon_size','3')]:
+        prop = next((p for p in slot.findall('property') if p.get('name','').replace('-','_') == name),None)
+        if prop is None:
+            prop = ET.SubElement(slot,'property',name=name)
+        prop.text = value
+    slot.tail = None
+    offsets = []
+    parser = expat.ParserCreate()
+    def locate(tag,attrs):
+        if tag=='object' and attrs.get('class')=='NotebookBarAddonsToolMergePoint':
+            offsets.append(parser.CurrentByteIndex)
+    parser.StartElementHandler = locate
+    parser.Parse(data,True)
+    start, = offsets
+    end = data.index(b'>',start)+1
+    if not data[start:end].rstrip().endswith(b'/>'):
+        end = data.index(b'</object>',end)+len(b'</object>')
+    result = data[:start]+ET.tostring(slot,encoding='utf-8')+data[end:]
+    ET.fromstring(result)
+    return result
+
+
+def toggle(template, target, mode="tab", visible=True):
     """Keep the original byte-for-byte, refuse to overwrite later edits."""
     backup = target.with_name('librestats-tab.json')
     if target.is_symlink() or backup.is_symlink():
         raise ValueError('Lien symbolique / Symbolic link.')
+    saved = None
     if backup.exists():
         saved = json.loads(backup.read_text(encoding='utf-8'))
         if hashlib.sha256(target.read_bytes()).hexdigest()!=saved['sha256']:
             raise ValueError('Interface modifiée depuis l’installation. / Interface changed since installation.')
-        if saved['original'] is None:
-            target.unlink()
-        else:
-            original = saved['original'].encode()
-            ET.fromstring(original)
-            atomic(target,original)
-        backup.unlink()
-        return False
-    original = target.read_bytes() if target.exists() else None
-    data = customize(original if original is not None else template.read_bytes())
+        original = None if saved['original'] is None else saved['original'].encode()
+        if saved.get("mode","tab")==mode:
+            if original is None:
+                target.unlink()
+            else:
+                ET.fromstring(original)
+                atomic(target,original)
+            backup.unlink()
+            return False
+    else:
+        original = target.read_bytes() if target.exists() else None
+    transform = label_extensions if mode=="labels" else customize
+    data = transform(original if original is not None else template.read_bytes())
     target.parent.mkdir(parents=True,exist_ok=True)
-    state = dict(original=None if original is None else original.decode(),sha256=hashlib.sha256(data).hexdigest())
+    state = dict(mode=mode,visible=saved.get("visible",True) if saved else visible,original=None if original is None else original.decode(),sha256=hashlib.sha256(data).hexdigest())
     atomic(backup,json.dumps(state).encode())
     try:
         atomic(target,data)
     except Exception:
-        backup.unlink()
+        if saved:
+            atomic(backup,json.dumps(saved).encode())
+        else:
+            backup.unlink()
         raise
     return True
 
@@ -108,7 +144,7 @@ def atomic(path,data):
     Path(f.name).replace(path)
 
 
-def configure_tab():
+def configure_tab(mode="tab"):
     import uno
     from librestats.context import get_context
     from librestats.ui.common import _message
@@ -124,17 +160,25 @@ def configure_tab():
         template = Path(uno.fileUrlToSystemPath(paths.Config.split(';')[0]))/REL
         frame = context.getDocument().CurrentController.Frame
         win = frame.ContainerWindow
-        remove = target.with_name('librestats-tab.json').exists()
+        backup = target.with_name('librestats-tab.json')
+        saved = json.loads(backup.read_text(encoding="utf-8")) if backup.exists() else {}
+        remove = bool(saved) and saved.get("mode","tab")==mode
         text = (tr("Retirer l’onglet et restaurer l’interface précédente ?", "Remove the tab and restore the previous interface?") if remove else
                 tr("Ajouter l’onglet LibreStats au profil Calc et masquer la barre séparée ? Une copie de votre interface sera conservée si elle existe.",
                    "Add the LibreStats tab to your Calc profile and hide the separate toolbar? An existing custom interface will be backed up."))
+        if mode=="labels":
+            text = (tr("Restaurer la présentation précédente ?", "Restore the previous layout?") if remove else
+                    tr("Centrer les icônes au-dessus des textes dans l’onglet Extension et masquer la barre LibreStats séparée ? Cela concerne aussi les autres extensions de cet onglet.",
+                       "Center icons above labels in the Extension tab and hide the separate LibreStats toolbar? This also styles other extensions in that tab."))
+        if saved and not remove:
+            text += tr(" Cette option remplacera la personnalisation LibreStats précédente.", " This replaces the previous LibreStats layout.")
         box = win.Toolkit.createMessageBox(win,QUERYBOX,BUTTONS_YES_NO|DEFAULT_BUTTON_NO,'LibreStats',text)
         if box.execute()!=YES:
             return
-        added = toggle(template,target)
         manager = frame.LayoutManager
         resource = 'private:resource/toolbar/addon_org.librestats.extension'
-        if added:
+        added = toggle(template,target,mode,manager.isElementVisible(resource))
+        if added or not saved.get("visible",True):
             manager.hideElement(resource)
         else:
             manager.showElement(resource)

@@ -382,3 +382,8 @@ def manage_runtime(*args):
 def notebook_tab(*args):
     from librestats.ui.notebook import configure_tab
     configure_tab()
+
+
+def extension_labels(*args):
+    from librestats.ui.notebook import configure_tab
+    configure_tab("labels")

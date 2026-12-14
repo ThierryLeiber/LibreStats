@@ -47,3 +47,20 @@ def test_unknown_layout_preserves_profile(tmp_path):
         toggle(p,p)
     assert p.read_bytes()==b'<interface/>'
     assert not p.with_name('librestats-tab.json').exists()
+
+
+def test_extension_labels_and_restore(tmp_path):
+    import xml.etree.ElementTree as ET
+    target=tmp_path/'notebookbar.ui'
+    data=b"""<interface><child><object id="Extension Tab"><child>
+    <object class="NotebookBarAddonsToolMergePoint" id="AddonCommand">
+      <property name="toolbar-style">icons</property>
+    </object></child></object></child></interface>"""
+    target.write_bytes(data)
+    assert toggle(None,target,"labels",False)
+    slot=ET.parse(target).find(".//object[@id='AddonCommand']")
+    assert [p.text for p in slot.findall("property")]==["both","3"]
+    assert toggle(None,target,"tab")
+    assert toggle(None,target,"labels")
+    assert not toggle(None,target,"labels")
+    assert target.read_bytes()==data
