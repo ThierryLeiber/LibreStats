@@ -18,9 +18,11 @@
   <a href="README-fr.md">Version française</a>
 </p>
 
-**[Download LibreStats.oxt · 0.2.0 alpha 6.2](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
+**[Download LibreStats.oxt · 0.2.0 alpha 6.3](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
 
-**[LibreStats tab in Calc](docs/Calc-onglet.png)** — In Tabbed mode, choose **Settings → Add or remove the LibreStats tab…** on the LibreStats toolbar, confirm and restart LibreOffice. This creates a customized NotebookBar in your profile and hides the separate toolbar. Remove the tab using the same command before uninstalling LibreStats or upgrading LibreOffice. Later layout edits block automatic removal to protect your changes. Tested on Linux with Calc 25.2.
+**[Direct access in the Extension tab](docs/Calc-extension.png)** — Restart Calc. The six icons open Explore, Cluster, Factors, Models, Tests and Settings. Use the sliders icon to toggle the menu bar. The separate toolbar is hidden by default on new profiles. The dedicated tab is optional.
+
+**[LibreStats tab in Calc](docs/Calc-onglet.png)** — In Tabbed mode, choose **Settings → Add or remove the LibreStats tab…** in the Extension tab, confirm and restart LibreOffice. This creates a customized NotebookBar in your profile and hides the separate toolbar. Remove the tab using the same command before uninstalling LibreStats or upgrading LibreOffice. Later layout edits block automatic removal to protect your changes. Tested on Linux with Calc 25.2.
 
 The Calc toolbar groups all 38 classic menu commands under six buttons. Show it under **View → Toolbars → LibreStats**. Open Settings to load sample data, then choose Cluster.
 

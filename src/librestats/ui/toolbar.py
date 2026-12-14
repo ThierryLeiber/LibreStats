@@ -15,6 +15,10 @@ def show(context, key):
     ctx = context.getComponentContext()
     popup = ctx.ServiceManager.createInstanceWithContext("com.sun.star.awt.PopupMenu",ctx)
     actions = {}
+    if key == "Setup":
+        label = "Afficher ou masquer la barre de menus" if language == "fr" else "Show or hide the menu bar"
+        popup.insertItem(1,label,0,0)
+        actions[1] = ".uno:Menubar"
     for module in modules:
         if actions:
             popup.insertSeparator(popup.getItemCount())
@@ -27,7 +31,7 @@ def show(context, key):
     rect = uno.createUnoStruct("com.sun.star.awt.Rectangle")
     rect.X, rect.Y = 20+index*30, 80
     bar = frame.LayoutManager.getElement("private:resource/toolbar/addon_org.librestats.extension")
-    if bar:
+    if bar and frame.LayoutManager.isElementVisible(bar.ResourceURL):
         window = bar.getRealInterface()
         if window and hasattr(window, 'getPosSize'):
             parent = window
@@ -35,5 +39,9 @@ def show(context, key):
             rect.X = int((index+.5)*size.Width/len(sections))
             rect.Y = size.Height
     choice = popup.execute(parent,rect,1)
+    if actions.get(choice) == ".uno:Menubar":
+        helper = ctx.ServiceManager.createInstanceWithContext("com.sun.star.frame.DispatchHelper",ctx)
+        helper.executeDispatch(frame, ".uno:Menubar", "", 0, ())
+        return
     if choice in actions:
         return dispatch(context, actions[choice])

@@ -18,9 +18,11 @@
   <a href="README.md">English version</a>
 </p>
 
-**[Télécharger LibreStats.oxt · 0.2.0 alpha 6.2](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
+**[Télécharger LibreStats.oxt · 0.2.0 alpha 6.3](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
 
-**[Onglet LibreStats dans Calc](docs/Calc-onglet.png)** — En mode Onglets, cliquez sur **Configuration → Ajouter ou retirer l’onglet LibreStats…** dans la barre LibreStats. Vous pouvez aussi utiliser le menu classique **LibreStats → Environnement scientifique**. Confirmez puis quittez entièrement LibreOffice et relancez Calc.
+**[Accès direct dans l’onglet Extension](docs/Calc-extension.png)** — Après redémarrage, utilisez les six icônes LibreStats de gauche à droite pour Explorer, Classer, Facteurs, Modèles, Tests et Configuration. La dernière (curseurs) permet aussi d’afficher ou masquer la barre de menus. La barre séparée est masquée par défaut sur un nouveau profil. L’onglet dédié reste facultatif.
+
+**[Onglet LibreStats dans Calc](docs/Calc-onglet.png)** — En mode Onglets, cliquez sur **Configuration → Ajouter ou retirer l’onglet LibreStats…** dans l’onglet Extension. Vous pouvez aussi utiliser le menu classique **LibreStats → Environnement scientifique**. Confirmez puis quittez entièrement LibreOffice et relancez Calc.
 
 Cette option crée une copie personnalisée de la NotebookBar dans votre profil et masque la barre séparée. Avant de désinstaller LibreStats ou de mettre LibreOffice à niveau, retirez l’onglet par la même commande. Si vous modifiez ensuite la disposition, le retrait automatique sera bloqué pour préserver vos modifications. Testé dans Calc 25.2 sous Linux.
 

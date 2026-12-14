@@ -17,10 +17,12 @@ def test_toolbar(tmp_path):
         macro = z.read('Scripts/python/LibreStats.py').decode()
         oor = '{http://openoffice.org/2001/registry}name'
         values = [v.text for v in addons.iter('value')]
+        notebook=next(n for n in addons.iter("node") if n.get(oor)=="OfficeNotebookBar")
+        assert len(notebook[0])==len(sections)
         for key,fr,en,_ in sections:
             assert f'def toolbar_{key}(' in macro
             assert fr+' ▾' in values and en+' ▾' in values
-            assert sum(f'$toolbar_{key}?' in v for v in values)==2
+            assert sum(f'$toolbar_{key}?' in v for v in values)==3
             for n in (16,26):
                 path = f'icons/{key}{n}.png'
                 assert '%origin%/'+path in values

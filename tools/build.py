@@ -3,8 +3,8 @@ from pathlib import Path
 import json, zipfile, xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "librestats"
-VERSION = "0.2.0a6.post2"
-EXT_VERSION = "0.2.0.6.2"
+VERSION = "0.2.0a6.post3"
+EXT_VERSION = "0.2.0.6.3"
 ID = "org.librestats.extension"
 OOR = "http://openoffice.org/2001/registry"
 XML = "http://www.w3.org/XML/1998/namespace"
@@ -55,6 +55,7 @@ def build(output=None):
     ui=a[0]
     toolbar=node(node(ui,"OfficeToolBar"),ID,True)
     items=toolbar
+    notebook=node(node(ui,"OfficeNotebookBar"),ID,True)
     images=node(ui,"Images")
     bridge+='\nfrom librestats.ui.toolbar import show\n'
     for i,(key,fr,en,modules) in enumerate(sections):
@@ -69,6 +70,12 @@ def build(output=None):
         prop(button,"URL",url)
         prop(button,"Target","_self")
         prop(button,"Context","com.sun.star.sheet.SpreadsheetDocument")
+        tab=node(notebook,f"b{i:02}",True)
+        prop(tab,"Title",("LibreStats · " if i==0 else "")+en+" ▾",("LibreStats · " if i==0 else "")+fr+" ▾")
+        prop(tab,"URL",url)
+        prop(tab,"Target","_self")
+        prop(tab,"Context","com.sun.star.sheet.SpreadsheetDocument")
+        prop(tab,"Style","IconAndText")
         image=node(images,ID+"."+key,True)
         prop(image,"URL",url)
         data=node(image,"UserDefinedImages")
@@ -79,12 +86,12 @@ def build(output=None):
     state=ET.Element(attr(OOR,"component-data"),{attr(OOR,"name"):"CalcWindowState",attr(OOR,"package"):"org.openoffice.Office.UI"})
     bar=node(node(node(state,"UIElements"),"States"),"private:resource/toolbar/addon_"+ID,True)
     prop(bar,"UIName","LibreStats","LibreStats")
-    for option,value in dict(Docked="true",Visible="true",DockingArea="0",DockPos="0,3",Style="2").items():
+    for option,value in dict(Docked="true",Visible="false",DockingArea="0",DockPos="0,3",Style="2").items():
         prop(bar,option,value)
     man=ET.Element(attr(MAN,"manifest"))
     for path,kind in [("CalcCommands.xcu","application/vnd.sun.star.configuration-data"),("CalcWindowState.xcu","application/vnd.sun.star.configuration-data"),("Addons.xcu","application/vnd.sun.star.configuration-data"),("Scripts/python/","application/vnd.sun.star.framework-script")]:
         ET.SubElement(man,attr(MAN,"file-entry"),{attr(MAN,"full-path"):path,attr(MAN,"media-type"):kind})
-    d=ET.Element("description",{"xmlns":DESC});ET.SubElement(d,"identifier",{"value":ID});ET.SubElement(d,"version",{"value":EXT_VERSION}); dn=ET.SubElement(d,"display-name");ET.SubElement(dn,"name",{"lang":"en"}).text="LibreStats 0.2.0 alpha 6.2"
+    d=ET.Element("description",{"xmlns":DESC});ET.SubElement(d,"identifier",{"value":ID});ET.SubElement(d,"version",{"value":EXT_VERSION}); dn=ET.SubElement(d,"display-name");ET.SubElement(dn,"name",{"lang":"en"}).text="LibreStats 0.2.0 alpha 6.3"
     icon=ET.SubElement(d,"icon"); ET.SubElement(icon,"default",{"{http://www.w3.org/1999/xlink}href":"icons/librestats-42.png"})
     files={"CalcCommands.xcu":xml(labels),"CalcWindowState.xcu":xml(state),"Addons.xcu":xml(a),"META-INF/manifest.xml":xml(man),"description.xml":xml(d),"Scripts/python/LibreStats.py":bridge.encode()}
     files["icons/librestats-42.png"]=(ROOT/"assets/icons/librestats-42.png").read_bytes()
