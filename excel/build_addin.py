@@ -8,13 +8,25 @@ from zipfile import ZipFile, ZIP_DEFLATED
 import xlsxwriter
 
 here = Path(__file__).resolve().parent
-ui = """<customUI xmlns="http://schemas.microsoft.com/office/2006/01/customui">
-<ribbon><tabs><tab id="LibreStatsTab" label="LibreStats">
-<group id="Classification" label="Classification">
-<button id="Ward" label="CAH de Ward" size="large" imageMso="ChartInsert"
-onAction="WardClick" screentip="Classification de Ward"
-supertip="Choisissez les données avec leurs titres et identifiants. Le rapport est ajouté au classeur."/>
-</group></tab></tabs></ribbon></customUI>"""
+from xml.etree import ElementTree as ET
+sys.path.insert(0,str(here.parent/'src'))
+from analyses import groups
+
+root = ET.Element("customUI",xmlns="http://schemas.microsoft.com/office/2006/01/customui")
+tabs = ET.SubElement(ET.SubElement(root,"ribbon"),"tabs")
+tab = ET.SubElement(tabs,"tab",id="LibreStatsTab",label="LibreStats")
+for key,methods in groups.items():
+    label = {"Facteurs":"Analyses factorielles","Regression":"Régressions"}.get(key,key)
+    group = ET.SubElement(tab,"group",id="LS"+key,label=label)
+    if key=='Tests':
+        group = ET.SubElement(group,"menu",id="testsMenu",label="Tests statistiques",size="large",imageMso="ChartInsert")
+    for name,title in methods.items():
+        button=ET.SubElement(group,"button",id=name,label=title,onAction="AnalyseClick")
+        if key!='Tests':
+            button.set("imageMso","ChartInsert")
+            if name in ('Ward','Stats','ACP','OLS'):
+                button.set("size","large")
+ui = ET.tostring(root,encoding='utf-8')
 with tempfile.TemporaryDirectory() as d:
     tmp = Path(d)
     copyfile(here/'LibreStatsUI.bas', tmp/'LibreStatsUI.bas')

@@ -3,10 +3,9 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 files = [Path('excel') / name for name in (
-    'LibreStats.xlam', 'LibreStatsUI.bas', 'README.md', 'LibreStats.cmd', 'requirements.txt', 'ward.py',
-    'test_tabs.py', 'demo.py', 'test_ward.py', 'Exemple.xlsx', 'Rapport-Ward.xlsx')]
-engine = list(Path('src/librestats') / name for name in (
-    '__init__.py', 'core/__init__.py', 'core/clustering.py'))
+    'LibreStats.xlam', 'LibreStatsUI.bas', 'README.md', 'LibreStats.cmd', 'requirements.txt', 'ward.py','start.py','dialogue.py','analyses.py',
+    'test_dialogue.py','test_tabs.py','test_methods.py', 'demo.py', 'test_ward.py', 'Exemple.xlsx', 'Rapport-Ward.xlsx')]
+engine = [Path('src/librestats/__init__.py'), *sorted(Path('src/librestats/core').glob('*.py'))]
 files.append(Path('LICENSE-PROPOSED.txt'))
 with ZipFile('downloads/LibreStats-Excel-alpha5.zip', 'w', ZIP_DEFLATED) as out:
     from io import BytesIO

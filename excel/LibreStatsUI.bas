@@ -7,30 +7,27 @@ Private Function quoted(ByVal s As String) As String
     quoted = Chr(34) & s & Chr(34)
 End Function
 
-Public Sub WardClick(ByVal control As IRibbonControl)
+Public Sub AnalyseClick(ByVal control As IRibbonControl)
     Dim data As Range, pid As Long, py As String, script As String, cmd As String
     On Error GoTo problem
     If TypeName(Selection) <> "Range" Then
         MsgBox "Choisissez une plage de cellules.", vbInformation
         Exit Sub
     End If
-    On Error Resume Next
-    Set data = Application.InputBox("Titres, identifiants puis variables", "LibreStats - Ward", Selection.Address, Type:=8)
-    On Error GoTo problem
-    If data Is Nothing Then Exit Sub
+    Set data = Selection
     If data.Areas.Count <> 1 Then
         MsgBox "Selectionnez un seul rectangle.", vbInformation
         Exit Sub
     End If
-    py = Environ$("LOCALAPPDATA") & "\LibreStats\Excel-alpha5\Scripts\python.exe"
-    script = ThisWorkbook.Path & "\ward.py"
+    py = Environ$("LOCALAPPDATA") & "\LibreStats\Excel-alpha5\Scripts\pythonw.exe"
+    script = ThisWorkbook.Path & "\start.py"
     If Dir$(py) = "" Or Dir$(script) = "" Then
-        MsgBox "Gardez le complement avec ward.py et lancez LibreStats.cmd une premiere fois.", vbExclamation
+        MsgBox "Gardez le complement avec start.py et lancez LibreStats.cmd une premiere fois.", vbExclamation
         Exit Sub
     End If
     GetWindowThreadProcessId Application.hwnd, pid
     cmd = quoted(py) & " -I " & quoted(script) & " " & CStr(pid)
-    cmd = cmd & " " & quoted(data.Parent.Parent.Name) & " " & quoted(data.Parent.Name) & " " & data.Address
+    cmd = cmd & " " & quoted(data.Parent.Parent.Name) & " " & quoted(data.Parent.Name) & " " & data.Address & " " & control.Id
     Shell cmd, vbNormalFocus
     Exit Sub
 problem:

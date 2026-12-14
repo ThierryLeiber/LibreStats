@@ -1,4 +1,4 @@
-**[LibreStats Excel 2019 · Prototype alpha 5](excel/README.md)**
+**[LibreStats Excel 2019 · Alpha 5](excel/README.md)**
 
 <p align="center">
   <img src="assets/icons/librestats.svg" width="100" alt="Logo LibreStats">

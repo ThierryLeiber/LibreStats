@@ -13,9 +13,11 @@ if not engine.is_file():
         raise SystemExit("Moteur LibreStats absent. Utilisez Extraire tout et gardez moteur.zip a cote de ward.py.")
 sys.path.insert(0, str(engine))
 from librestats.core.clustering import calcul
+sys.path.insert(0,str(folder))
+from analyses import tables, titles
 
 
-def analyse(rows, k=3):
+def analyse(rows, k=3, scale=True):
     import numpy as np
     if not rows or len(rows) < 4 or len(rows[0]) < 3:
         raise ValueError("Inclure les titres, les ID et au moins deux variables sur trois individus.")
@@ -38,20 +40,33 @@ def analyse(rows, k=3):
         ids.append(label)
         seen.add(label)
         values.append(row[1:])
-    result = calcul(np.asarray(values, dtype=float), int(k), True, 10, 300, 42, int(k), 'ward')
+    result = calcul(np.asarray(values, dtype=float), int(k), scale, 10, 300, 42, int(k), 'ward')
     return ids, names[1:], result
 
 
-def report(rows, k, destination):
+def report(rows, k, destination, method="Ward", scale=True, alpha=.05, reference=0):
     from openpyxl import Workbook
     from openpyxl.styles import Font, PatternFill, Alignment
     from openpyxl.drawing.image import Image
     from scipy.cluster.hierarchy import dendrogram
     from matplotlib.figure import Figure
-    ids, names, r = analyse(rows, k)
+    if method=="Ward":
+        ids, names, r = analyse(rows, k, scale)
+    else:
+        def clean(v):
+            if v is None or not str(v).strip():
+                raise ValueError("Cellule vide dans la sélection.")
+            return str(v).strip()
+        names = [clean(x) for x in rows[0][1:]]
+        ids = [clean(row[0]) for row in rows[1:]]
+        if not names or len(set(names))!=len(names) or len(set(ids))!=len(ids):
+            raise ValueError("Vérifiez les titres et identifiants uniques. Décochez les identifiants si nécessaire.")
+        values = [[clean(v) if method=='ACM' else v for v in row[1:]] for row in rows[1:]]
+        if method!='ACM' and any(not isinstance(v,Real) or isinstance(v,bool) for row in values for v in row):
+            raise ValueError("Sélectionnez des données numériques complètes.")
     book = Workbook()
     sheet = book.active
-    sheet.title = 'LibreStats_Ward'
+    sheet.title = 'LibreStats_'+method
     sheet.sheet_view.showGridLines = False
     sheet.freeze_panes = 'B8'
     sheet.sheet_properties.pageSetUpPr.fitToPage = True
@@ -65,7 +80,7 @@ def report(rows, k, destination):
             if isinstance(value, str):
                 cell.data_type = 's'
             if isinstance(value, float):
-                cell.number_format = '0.0000'
+                cell.number_format = '0.0000' if not value or abs(value)>=.0001 else '0.000E+00'
             cell.font = Font(name='Calibri', bold=header, color='FFFFFF' if header else '17465C')
             cell.fill = PatternFill('solid', fgColor='17465C' if header else ('E7F5F2' if i%2 else 'F4F8FA'))
             cell.alignment = Alignment(vertical='center')
@@ -74,12 +89,50 @@ def report(rows, k, destination):
     for col in 'ABCD':
         sheet.column_dimensions[col].width = 22
     sheet.merge_cells('A1:L1')
+    if method != 'Ward':
+        from openpyxl.utils import get_column_letter
+        line(1,['LibreStats    /    '+titles[method]],True)
+        line(2,['Observations',len(ids),'Variables',len(names)])
+        sheet.merge_cells('A3:L3')
+        line(3, [('Centrées réduites   ·   ' if scale and method in ('ACP','Kmeans','Single','Average','Complete') else '')+' / '.join(names)])
+        sheet.freeze_panes='B4'
+        pos = 5
+        def table(head,data):
+            nonlocal pos
+            line(pos,head,True)
+            pos+=1
+            for row in data:
+                row=[v.item() if hasattr(v,'item') else v for v in row]
+                line(pos,['—' if isinstance(v,float) and not math.isfinite(v) else v for v in row])
+                pos+=1
+            pos+=1
+        plot=tables(method,ids,names,values,k,scale,alpha,reference,table)
+        for j in range(1,sheet.max_column+1):
+            sheet.column_dimensions[get_column_letter(j)].width=22
+        if plot is not None:
+            points,colors,x,y=plot
+            fig=Figure(figsize=(7,4),layout='tight')
+            ax=fig.subplots()
+            if isinstance(colors,str):
+                dendrogram(points,labels=ids,ax=ax,no_labels=len(ids)>50)
+            else:
+                ax.scatter(*points.T,c='#16756d' if colors is None else colors)
+                ax.set(xlabel=x,ylabel=y)
+                if len(ids)<=30:
+                    for key,point in zip(ids,points):
+                        ax.annotate(key,point,xytext=(3,3),textcoords='offset points',fontsize=8)
+            ax.set_title(titles[method],color='#17465c')
+            buf=io.BytesIO()
+            fig.savefig(buf,format='png',dpi=95)
+            sheet.add_image(Image(buf),get_column_letter(max(6,len(names)+4 if method not in ('OLS','Logit','Poisson') else 8))+'5')
+        book.save(destination)
+        return
     line(1, ['LibreStats    /    Classification de Ward    ·    Excel alpha 5'], True)
     sheet.row_dimensions[1].height = 30
     line(3, ['Individus', 'Variables', 'Classes', 'Silhouette moyenne'], True)
     line(4, [len(ids), len(names), int(k), float(r['sil'].mean())])
     sheet.merge_cells('A5:L5')
-    line(5, ['Centrage et réduction (n − 1)    ·    ' + '   /   '.join(names)])
+    line(5, [('Centrage et réduction (n − 1)    ·    ' if scale else 'Données brutes    ·    ') + '   /   '.join(names)])
     line(7, ['Identifiant', 'Classe', 'Silhouette'], True)
     for i, key in enumerate(ids):
         line(8+i, [key, int(r['labels'][i])+1, float(r['sil'][i])])
@@ -107,9 +160,9 @@ def report(rows, k, destination):
     book.save(destination)
 
 
-def next_name(names):
+def next_name(names, method="Ward"):
     used = {name.casefold() for name in names}
-    base = "LibreStats_Ward"
+    base = "LibreStats_"+method
     name = base
     number = 1
     while name.casefold() in used:
@@ -118,10 +171,10 @@ def next_name(names):
     return name
 
 
-def append_report(target, source):
+def append_report(target, source, method="Ward"):
     sheets = target.api.Sheets
     count = sheets.Count
-    name = next_name(sheets.Item(i).Name for i in range(1, count+1))
+    name = next_name((sheets.Item(i).Name for i in range(1, count+1)),method)
     source.sheets[0].api.Copy(After=sheets.Item(count))
     result = sheets.Item(count+1)
     result.Name = name
@@ -132,8 +185,9 @@ def append_report(target, source):
 def excel(args):
     import xlwings as xw
     import tempfile
+    method = "Ward"
     if args:
-        pid, book, sheet, address = args
+        pid, book, sheet, address, method = args
         app = xw.apps[int(pid)]
         selected = app.books[book].sheets[sheet].range(address)
     else:
@@ -141,32 +195,30 @@ def excel(args):
         if app is None or len(app.books) == 0:
             raise ValueError("Ouvrez Excel avec votre classeur de données, puis relancez LibreStats.")
         selected = app.selection
+    from dialogue import choose
+    options = choose(app,selected,method)
+    if not options:
+        return
+    selected,k,has_ids,scale,alpha,mu = options
     target = selected.sheet.book
     if target.api.ProtectStructure or target.api.ReadOnly:
         raise ValueError("Classeur protégé ou en lecture seule. Utilisez une copie modifiable.")
-    if selected.api.Areas.Count != 1 or selected.rows.count < 4 or selected.columns.count < 3 or selected.rows.count > 2001 or selected.columns.count > 101:
+    if selected.api.Areas.Count != 1 or selected.rows.count < 3 or selected.columns.count <= int(has_ids) or selected.rows.count > 2001 or selected.columns.count > 100+int(has_ids):
         raise ValueError("Sélectionnez un seul rectangle de 2 000 lignes de données et 100 variables maximum.")
     rows = selected.options(ndim=2, err_to_str=True).value
-    k = app.api.InputBox("Nombre de classes", "LibreStats | Ward", 3, Type=1)
-    if k is False:
-        return
+    if not has_ids:
+        rows = [[str(i) if i else 'ID',*row] for i,row in enumerate(rows)]
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp)/'LibreStats_Ward.xlsx'
-        report(rows, k, path)
+        report(rows, k, path, method, scale, alpha, mu)
         # Avoid collisions with a workbook already open in this instance.
         path = path.rename(path.with_name(f"Ward_{path.parent.name}.xlsx"))
         source = app.books.open(str(path), update_links=False, read_only=True)
         try:
-            append_report(target, source)
+            append_report(target, source, method)
         finally:
             source.close()
 
 
 if __name__ == '__main__':
-    try:
-        excel(sys.argv[1:])
-    except Exception as exc:
-        print("LibreStats :", exc)
-        if sys.argv[1:]:
-            input("Entrée pour fermer...")
-        sys.exit(1)
+    excel(sys.argv[1:])
