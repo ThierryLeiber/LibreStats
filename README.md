@@ -18,7 +18,7 @@
   <a href="README-fr.md">Version française</a>
 </p>
 
-**[Download LibreStats.oxt · 0.2.0 alpha 6.3](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
+**[Download LibreStats.oxt · 0.2.0 alpha 6.4](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
 
 **[Direct access in the Extension tab](docs/Calc-extension.png)** — Restart Calc. The six icons open Explore, Cluster, Factors, Models, Tests and Settings. Use the sliders icon to toggle the menu bar. The separate toolbar is hidden by default on new profiles. The dedicated tab is optional.
 
@@ -104,7 +104,7 @@ Direct selection has been tested in LibreOffice Calc on Linux. Interactive mouse
 
 Remove the predecessor extension before installing LibreStats.oxt. LibreStats uses a separate library folder. Existing workbooks remain unchanged.
 
-1. Install `LibreStats.oxt` for the current user through LibreOffice's extension manager. Keep that exact filename and restart LibreOffice.
+1. Install `LibreStats.oxt` for the current user through LibreOffice's extension manager. Quit and restart LibreOffice.
 2. In Calc, choose **LibreStats → Scientific environment → Setup wizard…**. Check the system, architecture and Python version.
 3. If Ward and K-means already work, close the wizard. Otherwise choose **Install** and confirm the download. LibreStats installs a consistent set of NumPy, SciPy, scikit-learn and dependencies from PyPI, then validates actual numerical results before activation.
 4. Quit LibreOffice completely and restart Calc. Open **LibreStats → Configuration → Diagnostics / About** and look for **UNO: OK**, **Ward OK** and **K-means OK**.
@@ -133,7 +133,7 @@ The generated extension is:
 
     dist/LibreStats.oxt
 
-Keep this exact filename for the current alpha release.
+Since alpha 6.4 menus and buttons use a filename-independent UNO service.
 
 ## Scientific validation
 

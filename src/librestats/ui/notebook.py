@@ -46,7 +46,7 @@ def customize(data):
     sections = json.loads(Path(__file__).parents[1].joinpath('toolbar.json').read_text(encoding='utf-8'))
     buttons = []
     for key, *_ in sections:
-        url = f'vnd.sun.star.script:LibreStats.oxt|Scripts|python|LibreStats.py$toolbar_{key}?language=Python&location=user:uno_packages'
+        url = f'service:org.librestats.Command?toolbar_{key}'
         buttons.append(f'''<child><object class="GtkToolButton" id="LS{key}">
           <property name="visible">True</property>
           <property name="icon_name">cmd/lc_{ICONS[key]}.png</property>

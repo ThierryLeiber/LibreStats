@@ -18,7 +18,7 @@
   <a href="README.md">English version</a>
 </p>
 
-**[Télécharger LibreStats.oxt · 0.2.0 alpha 6.3](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
+**[Télécharger LibreStats.oxt · 0.2.0 alpha 6.4](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
 
 **[Accès direct dans l’onglet Extension](docs/Calc-extension.png)** — Après redémarrage, utilisez les six icônes LibreStats de gauche à droite pour Explorer, Classer, Facteurs, Modèles, Tests et Configuration. La dernière (curseurs) permet aussi d’afficher ou masquer la barre de menus. La barre séparée est masquée par défaut sur un nouveau profil. L’onglet dédié reste facultatif.
 
@@ -107,7 +107,7 @@ La sélection directe a été testée dans LibreOffice Calc sous Linux. Les essa
 
 Si vous utilisiez le prototype précédent, retirez son extension avant d’ajouter LibreStats.oxt. LibreStats conserve ses bibliothèques dans un dossier distinct. Les anciens classeurs restent inchangés.
 
-1. Dans le gestionnaire d’extensions de LibreOffice, ajoutez `LibreStats.oxt` pour votre utilisateur. Conservez ce nom exact et redémarrez LibreOffice.
+1. Dans le gestionnaire d’extensions de LibreOffice, ajoutez `LibreStats.oxt` pour votre utilisateur. Quittez complètement LibreOffice puis relancez-le.
 2. Ouvrez un classeur Calc, puis **LibreStats → Environnement scientifique → Assistant de configuration…**. Le bandeau indique le système, le processeur utilisé par LibreOffice et la version de Python.
 3. Si Ward et K-means fonctionnent déjà, fermez l’assistant. Sinon cliquez sur **Installer** et confirmez le téléchargement. L’assistant installe un ensemble compatible de NumPy, SciPy, scikit-learn et de leurs dépendances depuis PyPI. Il vérifie les calculs avant de mettre les fichiers en service. Les bibliothèques système restent intactes.
 4. Quittez complètement LibreOffice, relancez Calc et ouvrez **LibreStats → Configuration → Diagnostic / À propos**. Vérifiez la présence de **UNO: OK**, **Ward OK** et **K-means OK**.
@@ -144,7 +144,7 @@ L'extension produite se trouve dans :
 
     dist/LibreStats.oxt
 
-Conserver exactement ce nom pour la version alpha actuelle.
+Les menus et boutons utilisent un service UNO indépendant du nom du fichier depuis l’alpha 6.4.
 
 Sur Debian, lorsque les dépendances système sont déjà
 disponibles, les tests peuvent également être exécutés avec :
