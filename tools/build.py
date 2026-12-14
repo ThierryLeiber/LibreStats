@@ -3,8 +3,8 @@ from pathlib import Path
 import json, zipfile, xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "librestats"
-VERSION = "0.2.0a6"
-EXT_VERSION = "0.2.0.6"
+VERSION = "0.2.0a6.post1"
+EXT_VERSION = "0.2.0.6.1"
 ID = "org.librestats.extension"
 OOR = "http://openoffice.org/2001/registry"
 XML = "http://www.w3.org/XML/1998/namespace"
@@ -49,6 +49,8 @@ def build(output=None):
             prop(item,"URL",f"vnd.sun.star.script:LibreStats.oxt|Scripts|python|LibreStats.py${name}?language=Python&location=user:uno_packages")
             prop(item,"Context","com.sun.star.sheet.SpreadsheetDocument")
             bridge+=f"\ndef {name}(*args):\n    return dispatch(XSCRIPTCONTEXT, {name!r})\n"
+    labels=ET.Element(attr(OOR,"component-data"),{attr(OOR,"name"):"CalcCommands",attr(OOR,"package"):"org.openoffice.Office.UI"})
+    actions=node(node(labels,"UserInterface"),"Commands")
     sections=json.loads((SRC/"toolbar.json").read_text(encoding="utf-8"))
     ui=a[0]
     toolbar=node(node(ui,"OfficeToolBar"),ID,True)
@@ -59,6 +61,9 @@ def build(output=None):
         name="toolbar_"+key
         commands.append(name)
         url=f"vnd.sun.star.script:LibreStats.oxt|Scripts|python|LibreStats.py${name}?language=Python&location=user:uno_packages"
+        action=node(actions,url,True)
+        prop(action,"Label",en+" ▾",fr+" ▾")
+        prop(action,"Properties","1")
         button=node(items,f"b{i:02}",True)
         prop(button,"Title",en+" ▾",fr+" ▾")
         prop(button,"URL",url)
@@ -77,11 +82,11 @@ def build(output=None):
     for option,value in dict(Docked="true",Visible="true",DockingArea="0",DockPos="0,3",Style="2").items():
         prop(bar,option,value)
     man=ET.Element(attr(MAN,"manifest"))
-    for path,kind in [("CalcWindowState.xcu","application/vnd.sun.star.configuration-data"),("Addons.xcu","application/vnd.sun.star.configuration-data"),("Scripts/python/","application/vnd.sun.star.framework-script")]:
+    for path,kind in [("CalcCommands.xcu","application/vnd.sun.star.configuration-data"),("CalcWindowState.xcu","application/vnd.sun.star.configuration-data"),("Addons.xcu","application/vnd.sun.star.configuration-data"),("Scripts/python/","application/vnd.sun.star.framework-script")]:
         ET.SubElement(man,attr(MAN,"file-entry"),{attr(MAN,"full-path"):path,attr(MAN,"media-type"):kind})
-    d=ET.Element("description",{"xmlns":DESC});ET.SubElement(d,"identifier",{"value":ID});ET.SubElement(d,"version",{"value":EXT_VERSION}); dn=ET.SubElement(d,"display-name");ET.SubElement(dn,"name",{"lang":"en"}).text="LibreStats 0.2.0 alpha 6"
+    d=ET.Element("description",{"xmlns":DESC});ET.SubElement(d,"identifier",{"value":ID});ET.SubElement(d,"version",{"value":EXT_VERSION}); dn=ET.SubElement(d,"display-name");ET.SubElement(dn,"name",{"lang":"en"}).text="LibreStats 0.2.0 alpha 6.1"
     icon=ET.SubElement(d,"icon"); ET.SubElement(icon,"default",{"{http://www.w3.org/1999/xlink}href":"icons/librestats-42.png"})
-    files={"CalcWindowState.xcu":xml(state),"Addons.xcu":xml(a),"META-INF/manifest.xml":xml(man),"description.xml":xml(d),"Scripts/python/LibreStats.py":bridge.encode()}
+    files={"CalcCommands.xcu":xml(labels),"CalcWindowState.xcu":xml(state),"Addons.xcu":xml(a),"META-INF/manifest.xml":xml(man),"description.xml":xml(d),"Scripts/python/LibreStats.py":bridge.encode()}
     files["icons/librestats-42.png"]=(ROOT/"assets/icons/librestats-42.png").read_bytes()
     files["icons/librestats.svg"]=(ROOT/"assets/icons/librestats.svg").read_bytes()
     for p in sorted((ROOT/"assets/toolbar").glob("*.png")):

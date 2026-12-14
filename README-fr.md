@@ -18,9 +18,13 @@
   <a href="README.md">English version</a>
 </p>
 
-**[Télécharger LibreStats.oxt · 0.2.0 alpha 6](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
+**[Télécharger LibreStats.oxt · 0.2.0 alpha 6.1](https://github.com/ThierryLeiber/LibreStats/raw/refs/heads/develop/downloads/LibreStats.oxt)**
 
-Le bandeau Calc regroupe les 37 commandes du menu classique sous six boutons. Pour le retrouver, ouvrez **Affichage → Barres d’outils → LibreStats**. Pour un premier essai, cliquez sur **Configuration → Données de démonstration**, puis sur **Classer → CAH**.
+**[Onglet LibreStats dans Calc](docs/Calc-onglet.png)** — En mode Onglets, cliquez sur **Configuration → Ajouter ou retirer l’onglet LibreStats…** dans la barre LibreStats. Vous pouvez aussi utiliser le menu classique **LibreStats → Environnement scientifique**. Confirmez puis quittez entièrement LibreOffice et relancez Calc.
+
+Cette option crée une copie personnalisée de la NotebookBar dans votre profil et masque la barre séparée. Avant de désinstaller LibreStats ou de mettre LibreOffice à niveau, retirez l’onglet par la même commande. Si vous modifiez ensuite la disposition, le retrait automatique sera bloqué pour préserver vos modifications. Testé dans Calc 25.2 sous Linux.
+
+Le bandeau Calc regroupe les 38 commandes du menu classique sous six boutons. Pour le retrouver, ouvrez **Affichage → Barres d’outils → LibreStats**. Pour un premier essai, cliquez sur **Configuration → Données de démonstration**, puis sur **Classer → CAH**.
 
 [Aperçu dans Calc](docs/Calc-alpha6.png) · [Revenir à l’alpha4](https://github.com/ThierryLeiber/LibreStats/raw/refs/tags/v0.2.0-alpha4/downloads/LibreStats.oxt)
 

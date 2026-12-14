@@ -377,3 +377,8 @@ def manage_runtime(*args):
                     "Removal scheduled. Quit LibreOffice, restart Calc and open LibreStats diagnostics."))
     except Exception as exc:
         _message(str(exc), True)
+
+
+def notebook_tab(*args):
+    from librestats.ui.notebook import configure_tab
+    configure_tab()

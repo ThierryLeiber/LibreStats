@@ -279,6 +279,11 @@
         "id": "manage_runtime",
         "fr": "Localiser / réparer / supprimer…",
         "en": "Locate / repair / remove…"
+      },
+      {
+        "id": "notebook_tab",
+        "fr": "Ajouter ou retirer l’onglet LibreStats…",
+        "en": "Add or remove the LibreStats tab…"
       }
     ]
   }
