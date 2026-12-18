@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 set "ENV=%LOCALAPPDATA%\LibreStats\Excel-alpha5"
 if exist "%ENV%\ready.txt" goto run
-echo LibreStats Excel alpha 5 - Python 3.12 64 bits requis.
+echo LibreStats Excel alpha 6.9 - Python 3.12 64 bits requis.
 echo Installation locale des bibliotheques depuis PyPI dans %ENV%
 choice /C ON /M "Installer maintenant ?"
 if errorlevel 2 exit /b 0

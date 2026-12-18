@@ -19,11 +19,17 @@ class Methods(unittest.TestCase):
                         x[:,-1]%=2
                     if method=='friedman':
                         x=rng.normal(size=(25,3))
+                    if method in ('IMR','Pareto'):
+                        x=x[:,:1]
+                    if method=='Likert':
+                        x=x%5+1
+                    if method=='Partial':
+                        x=rng.normal(size=(25,3))
                     if method=='fisher':
                         x=x[:2]
                     rows=[['ID',*list('ABC')[:x.shape[1]]]]+[[str(i),*row] for i,row in enumerate(x.tolist())]
                     path=Path(d)/'result.xlsx'
-                    report(rows,3,path,method,reference=.5)
+                    report(rows,1 if method in ("FAMD","MFA") else 3,path,method,reference=.5)
                     wb=load_workbook(path)
                     self.assertEqual(wb.active.title,'LibreStats_'+method)
                     self.assertGreater(wb.active.max_row,5)

@@ -3,7 +3,7 @@ def choose(app, selected, method):
     from tkinter import ttk, messagebox
     from analyses import groups, titles
     root = tk.Tk()
-    root.title("LibreStats   |   Excel")
+    root.title("LibreStats   |   Excel alpha 6.9")
     root.attributes('-topmost', True)
     root.resizable(False,False)
     box = ttk.Frame(root,padding=18)
@@ -34,11 +34,19 @@ def choose(app, selected, method):
         entry.insert(0,initial)
         entry.pack(side='right')
         return entry
+    from advanced import hints, scaled
+    if method in hints:
+        ttk.Label(box,text=hints[method],wraplength=390).pack(anchor='w')
+    split = method in ('FAMD','MFA')
+    if split:
+        count = field('Colonnes numériques au début' if method=='FAMD' else 'Colonnes du premier groupe','1')
     cluster = method in groups['Classification']
-    if cluster or method=='ACP':
+    if cluster or method=='ACP' or method in scaled:
         ttk.Checkbutton(box,text='Centrer et réduire les variables',variable=scale).pack(anchor='w')
     if cluster:
-        count = field('Nombre de classes','3')
+        count = field('Minimum de points' if method=='DBSCAN' else 'Nombre de classes','3')
+    if method=='DBSCAN':
+        ref=field('Rayon ε','0,5')
     if method in groups['Tests']:
         threshold = field('Seuil α','0,05')
     if method in ('student1','binomial'):
@@ -48,9 +56,12 @@ def choose(app, selected, method):
     result = []
     def accept():
         try:
-            k = int(count.get()) if cluster else 3
+            k = int(count.get()) if cluster or split else 3
             alpha = float(threshold.get().replace(',','.')) if method in groups['Tests'] else .05
-            mu = float(ref.get().replace(',','.')) if method in ('student1','binomial') else 0
+            mu = float(ref.get().replace(',','.')) if method in ('student1','binomial','DBSCAN') else 0
+            if split and not 1<=k<selected.columns.count-int(ids.get()):
+                messagebox.showerror('LibreStats','Choisissez deux groupes non vides.',parent=root)
+                return
             if not 0<alpha<1 or (cluster and not 2<=k<selected.rows.count-1):
                 raise ValueError
         except ValueError:

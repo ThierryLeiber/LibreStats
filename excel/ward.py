@@ -1,4 +1,4 @@
-"""LibreStats Excel alpha 5. The numerical engine is shared with Calc."""
+"""LibreStats Excel alpha 6.9. The numerical engine is shared with Calc."""
 from pathlib import Path
 from numbers import Real
 import math
@@ -15,6 +15,7 @@ sys.path.insert(0, str(engine))
 from librestats.core.clustering import calcul
 sys.path.insert(0,str(folder))
 from analyses import tables, titles
+from advanced import mixed, scaled
 
 
 def analyse(rows, k=3, scale=True):
@@ -62,7 +63,7 @@ def report(rows, k, destination, method="Ward", scale=True, alpha=.05, reference
         if not names or len(set(names))!=len(names) or len(set(ids))!=len(ids):
             raise ValueError("Vérifiez les titres et identifiants uniques. Décochez les identifiants si nécessaire.")
         values = [[clean(v) if method=='ACM' else v for v in row[1:]] for row in rows[1:]]
-        if method!='ACM' and any(not isinstance(v,Real) or isinstance(v,bool) for row in values for v in row):
+        if method!='ACM' and method not in mixed and any(not isinstance(v,Real) or isinstance(v,bool) for row in values for v in row):
             raise ValueError("Sélectionnez des données numériques complètes.")
     book = Workbook()
     sheet = book.active
@@ -91,10 +92,10 @@ def report(rows, k, destination, method="Ward", scale=True, alpha=.05, reference
     sheet.merge_cells('A1:L1')
     if method != 'Ward':
         from openpyxl.utils import get_column_letter
-        line(1,['LibreStats    /    '+titles[method]],True)
+        line(1,['LibreStats    /    '+titles[method]+'    ·    Excel alpha 6.9'],True)
         line(2,['Observations',len(ids),'Variables',len(names)])
         sheet.merge_cells('A3:L3')
-        line(3, [('Centrées réduites   ·   ' if scale and method in ('ACP','Kmeans','Single','Average','Complete') else '')+' / '.join(names)])
+        line(3, [('Centrées réduites   ·   ' if scale and (method in scaled or method in ('ACP','Kmeans','Single','Average','Complete')) else '')+' / '.join(names)])
         sheet.freeze_panes='B4'
         pos = 5
         def table(head,data):
@@ -109,6 +110,31 @@ def report(rows, k, destination, method="Ward", scale=True, alpha=.05, reference
         plot=tables(method,ids,names,values,k,scale,alpha,reference,table)
         for j in range(1,sheet.max_column+1):
             sheet.column_dimensions[get_column_letter(j)].width=22
+        if method in ('IMR','Pareto'):
+            fig=Figure(figsize=(7,4),layout='tight')
+            if method=='Pareto':
+                from librestats.core.quality import pareto
+                categories=pareto([r[0] for r in values],[r[1] for r in values] if len(names)==2 else None)['rows']
+                ax=fig.subplots()
+                subset=categories[:15]
+                ax.bar(range(len(subset)),[r[1] for r in subset],color='#16756d')
+                ax.set_xticks(range(len(subset)),[r[0][:20] for r in subset],rotation=35,ha='right')
+                ax.set_title('Pareto' if len(categories)<=15 else 'Pareto · 15 premières catégories')
+                right=ax.twinx()
+                right.plot([100*r[3] for r in subset],color='#b85c17',marker='o')
+                right.set(ylim=(0,105),ylabel='Cumul (%)')
+            else:
+                from librestats.core.quality import imr
+                result=imr([r[0] for r in values])
+                for ax,key,limits,label,start in zip(fig.subplots(2,1),('values','ranges'),('limits','rlimits'),('Individus','Étendues mobiles'),(1,2)):
+                    ax.plot(range(start,len(ids)+1),result[key],color='#16756d',marker='.' if len(ids)<80 else None)
+                    for j,limit in enumerate(result[limits]):
+                        ax.axhline(limit,color='#17465c' if j==1 else '#b85c17',ls='--')
+                    ax.set_title(label)
+            buf=io.BytesIO()
+            fig.savefig(buf,format='png',dpi=100)
+            buf.seek(0)
+            sheet.add_image(Image(buf),'H5')
         if plot is not None:
             points,colors,x,y=plot
             fig=Figure(figsize=(7,4),layout='tight')
@@ -127,7 +153,7 @@ def report(rows, k, destination, method="Ward", scale=True, alpha=.05, reference
             sheet.add_image(Image(buf),get_column_letter(max(6,len(names)+4 if method not in ('OLS','Logit','Poisson') else 8))+'5')
         book.save(destination)
         return
-    line(1, ['LibreStats    /    Classification de Ward    ·    Excel alpha 5'], True)
+    line(1, ['LibreStats    /    Classification de Ward    ·    Excel alpha 6.9'], True)
     sheet.row_dimensions[1].height = 30
     line(3, ['Individus', 'Variables', 'Classes', 'Silhouette moyenne'], True)
     line(4, [len(ids), len(names), int(k), float(r['sil'].mean())])
@@ -195,6 +221,14 @@ def excel(args):
         if app is None or len(app.books) == 0:
             raise ValueError("Ouvrez Excel avec votre classeur de données, puis relancez LibreStats.")
         selected = app.selection
+    if method=='LSInfo':
+        import ctypes
+        from librestats.scientific_check import validate
+        ctypes.windll.user32.MessageBoxW(0,validate()+'\n'+sys.executable,'LibreStats Excel alpha 6.9',0x40040)
+        return
+    if method=='LSDemo':
+        app.books.open(str(folder/'Exemple.xlsx')).sheets[0].range('A1:C13').select()
+        return
     from dialogue import choose
     options = choose(app,selected,method)
     if not options:

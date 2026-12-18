@@ -20,7 +20,7 @@
 
 Ouvrez le fichier OXT avec LibreOffice, confirmez l’installation et redémarrez complètement LibreOffice. Dans Calc, ouvrez **LibreStats → Environnement scientifique → Assistant de configuration** ou utilisez **Extension → Configuration**. Testez le menu **Classer** avec les données de démonstration.
 
-**[Excel 2019 64 bits pour Windows · ZIP alpha 5](https://raw.githubusercontent.com/ThierryLeiber/LibreStats/refs/tags/v0.2.0-alpha6.7/downloads/LibreStats-Excel-alpha5.zip)** · [Guide détaillé](excel/README.md)
+**[Excel 2019 64 bits pour Windows · ZIP alpha 6.9](https://raw.githubusercontent.com/ThierryLeiber/LibreStats/refs/heads/develop/downloads/LibreStats-Excel-alpha6.9.zip)** · [Guide détaillé](excel/README.md)
 
 Extrayez toute l’archive dans un dossier permanent. Installez Python 3.12 64 bits avec le lanceur py et Tcl/Tk. Ouvrez `Exemple.xlsx`, sélectionnez `A1:C13` et lancez `LibreStats.cmd` pour installer les bibliothèques. Pour charger le ruban à chaque démarrage, sélectionnez **Développeur → Compléments Excel → Parcourir**, puis `LibreStats.xlam`. Gardez le complément non signé avec les autres fichiers et conservez les protections globales d’Excel.
 

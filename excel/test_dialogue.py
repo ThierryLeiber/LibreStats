@@ -22,11 +22,12 @@ class Dialogues(unittest.TestCase):
             next(w for w in items if w['text']=='Calculer').invoke()
         app=Mock()
         app.selection.rows.count=13
+        app.selection.columns.count=3
         with patch.object(tk.Tk,'mainloop',click):
             for method in titles:
                 with self.subTest(method=method):
                     result=choose(app,Mock(),method)
                     self.assertIs(result[0],app.selection)
-                    self.assertEqual(result[1:5],[3,True,True,.05])
+                    self.assertEqual(result[1:5],[1 if method in ("MFA","FAMD") else 3,True,True,.05])
         with patch.object(tk.Tk,'mainloop',lambda root:root.destroy()):
             self.assertFalse(choose(app,Mock(),'Ward'))

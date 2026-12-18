@@ -14,11 +14,16 @@ groups = {
                   anova='ANOVA', pearson='Pearson', spearman='Spearman', kendall='Kendall',
                   chi2='Khi-deux', fisher='Fisher exact', binomial='Binomial')
 }
+import advanced
+for section, items in advanced.menus.items():
+    groups.setdefault(section, {}).update(items)
 titles = {key:title for group in groups.values() for key,title in group.items()}
 
 
 def tables(method, ids, names, values, k, scale, alpha, reference, table):
     """Emit labelled tables. Return optional two-dimensional plot data."""
+    if method in advanced.methods:
+        return advanced.extra(method,ids,names,values,k,scale,reference,table)
     if method == 'ACM':
         columns = []
         labels = []

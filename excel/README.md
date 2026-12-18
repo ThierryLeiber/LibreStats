@@ -1,10 +1,14 @@
-# LibreStats pour Excel 2019 64 bits · alpha 5
+# LibreStats pour Excel 2019 64 bits · alpha 6.9
 
-[Télécharger le ZIP pour Windows](https://raw.githubusercontent.com/ThierryLeiber/LibreStats/refs/tags/v0.2.0-alpha6.7/downloads/LibreStats-Excel-alpha5.zip)
+Windows 10 · Version d’essai · 47 analyses
 
-## Mise à jour du pilote Ward
+## Mise à jour depuis l’alpha 5
 
-Fermez toutes les fenêtres Excel. Conservez une copie de vos classeurs personnels et de l’ancien dossier. Extrayez tout le nouveau ZIP dans un dossier temporaire, puis copiez le contenu du nouveau dossier `excel` dans le dossier du complément existant. Remplacez les fichiers du programme ensemble. Évitez d’écraser vos exemples modifiés. Gardez `moteur.zip` intact. Rouvrez Excel. Si le chemin du complément est inchangé, le ruban doit afficher cinq groupes. Python et les bibliothèques déjà installées sont réutilisés.
+1. Fermez Excel. Copiez votre ancien dossier du complément dans un dossier de sauvegarde.
+2. Extrayez tout le ZIP. Copiez **le contenu du nouveau dossier excel** dans le dossier contenant l’ancien LibreStats.xlam, en remplaçant les fichiers du programme. Gardez vos classeurs personnels à part et laissez moteur.zip intact.
+3. Relancez Excel et ouvrez Exemple.xlsx. Si le complément était déjà activé au même emplacement, le ruban LibreStats doit afficher **Configuration → Diagnostic Python**. Ce diagnostic vérifie les calculs Ward et K-means. Le chemin Excel-alpha5 est normal, il permet de réutiliser les bibliothèques.
+
+Si le ruban manque, vérifiez le chemin du complément à l’étape 3 ci-dessous. En cas de blocage du fichier téléchargé, consultez ses propriétés Windows et vérifiez sa provenance avant de le débloquer. Le complément est non signé.
 
 ## Première installation
 
@@ -30,3 +34,17 @@ Incluez les titres. Décochez la case identifiants si la première colonne conti
 - **Tests** propose 18 tests. Une colonne par échantillon, une ligne par observation. Pour les tests appariés, alignez les individus. Pour Fisher, utilisez une table 2 × 2. Pour le khi-deux, utilisez des effectifs. Les tests ne vérifient pas toutes les hypothèses statistiques.
 
 Cette édition ne reprend pas encore tous les modules de Calc. Les tests automatisés couvrent les rapports et les dialogues avec Excel simulé. La validation sous Windows de cette édition reste à faire.
+
+## Analyses supplémentaires
+
+Les menus « Autres analyses » regroupent les commandes complémentaires.
+
+- **Explorer** ajoute le profil des colonnes, les valeurs atypiques selon Tukey et les corrélations partielles avec une colonne de contrôle à droite.
+- **Classification** ajoute PAM avec distances euclidiennes, DBSCAN, la classification sur les deux premiers axes de l’ACP et la stabilité des K-means sur 20 sous-échantillons.
+- **Analyses factorielles** ajoute le MDS euclidien, l’AFDM avec les variables numériques en premier et l’AFM à deux groupes quantitatifs.
+- **Régressions** ajoute Ridge, Lasso et PLS avec validation croisée à cinq plis. La RMSE sert à sélectionner le paramètre et peut sous-estimer l’erreur sur de nouvelles données.
+- **Questionnaires** propose Likert de 1 à 5 et la simulation de préférences à partir d’utilités. Les indices simulés dépendent des options proposées.
+- **Qualité** propose Pareto avec poids facultatifs et les cartes I-MR pour une série chronologique.
+- **Configuration** ouvre les données de démonstration et le diagnostic Python.
+
+Le solveur et la sélection de plages disjointes restent disponibles uniquement dans Calc. Le classeur de démonstration contient des données fictives. Utilisez une copie pour conserver les résultats.
