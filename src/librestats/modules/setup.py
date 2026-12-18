@@ -7,6 +7,7 @@ from librestats import managed
 from librestats.scientific_check import validate
 
 from librestats.runtime import (
+    legacy_runtime,
     platform_label,
     configuration_error,
     runtime_path,
@@ -41,10 +42,11 @@ def scientific_setup(*args):
 
         target = runtime_path()
         waiting = target is not None and managed.pending(target).exists()
+        legacy = legacy_runtime(target)
         calculation_error = None
         if ready:
             try:
-                validate(target if target and target.is_dir() else None)
+                validate(legacy or (target if target and target.is_dir() else None))
             except Exception as exc:
                 calculation_error = str(exc)
                 ready = False
@@ -103,6 +105,9 @@ def scientific_setup(*args):
         if waiting:
             message = tr("Maintenance en attente. Quittez LibreOffice, puis relancez LibreStats.",
                          "Maintenance pending. Quit LibreOffice, then start LibreStats again.")
+        elif ready and legacy:
+            message = tr("Bibliothèques TLStats réutilisées. Aucune installation nécessaire.",
+                         "Using existing TLStats libraries. No installation required.")
         elif ready:
             message = tr('Aucune installation nécessaire.', 'No installation required.')
         elif can_install:

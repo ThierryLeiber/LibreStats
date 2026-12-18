@@ -27,6 +27,24 @@ def configuration_error():
     return _error
 
 
+def legacy_runtime(target):
+    """Reuse a compatible TLStats installation without taking ownership."""
+    if getattr(sys, "platform", None) != "win32" or target is None or target.exists() or pending(target).exists():
+        return None
+    old = target.parents[2] / "TLStats" / "runtime" / target.name
+    try:
+        check_path(old)
+        marker = old / ".tlstats-managed"
+        if (not marker.is_file() or marker.is_symlink() or pending(old).exists()
+                or old.with_suffix(".lock").exists()
+                or marker.read_text(encoding="ascii") != target.name):
+            return None
+        if all((old / name / "__init__.py").is_file() for name in DEPENDENCIES):
+            return old
+    except (OSError, RuntimeError, UnicodeError):
+        return None
+
+
 def configure():
     """Make an existing scientific runtime available."""
     global _error
@@ -44,6 +62,8 @@ def configure():
     except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
         _error = str(exc)
         return False
+    legacy = legacy_runtime(target)
+    target = legacy or target
     if not target.is_dir():
         return True
     target = target.resolve()
@@ -55,7 +75,8 @@ def configure():
                 return False
     path = str(target)
     if path not in _configured_paths or path not in sys.path:
-        site.addsitedir(path)
+        if not legacy:
+            site.addsitedir(path)
         _configured_paths.add(path)
     sys.path[:] = [p for p in sys.path if p != path]
     sys.path.insert(0, path)

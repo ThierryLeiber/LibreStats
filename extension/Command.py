@@ -13,10 +13,12 @@ class Command(unohelper.Base, XJobExecutor):
     def getDocument(self):
         return self.document
 
-    def trigger(self, command):
-        desktop = self.ctx.ServiceManager.createInstanceWithContext(
+    def getDesktop(self):
+        return self.ctx.ServiceManager.createInstanceWithContext(
             "com.sun.star.frame.Desktop", self.ctx)
-        self.document = desktop.getCurrentComponent()
+
+    def trigger(self, command):
+        self.document = self.getDesktop().getCurrentComponent()
         if not self.document or not self.document.supportsService("com.sun.star.sheet.SpreadsheetDocument"):
             return
         from librestats.runtime import configure
