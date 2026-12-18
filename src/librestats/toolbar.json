@@ -4,5 +4,5 @@
   ["ACP", "Facteurs", "Factors", ["factorial","multivariate"]],
   ["OLS", "Modèles", "Models", ["regression","models","marketing","optimization"]],
   ["Tests", "Tests", "Tests", ["inference"]],
-  ["Setup", "Configuration", "Settings", ["setup","examples"]]
+  ["Setup", "Configuration", "Settings", ["setup"]]
 ]

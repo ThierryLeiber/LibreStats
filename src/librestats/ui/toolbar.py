@@ -34,6 +34,21 @@ def show(context, key):
             number = len(actions)+1
             popup.insertItem(number,entry[language],0,popup.getItemCount())
             actions[number] = entry['id']
+    restore_mode = None
+    if key == "Setup":
+        try:
+            paths = ctx.ServiceManager.createInstanceWithContext("com.sun.star.util.PathSettings", ctx)
+            from librestats.ui.notebook import REL
+            backup = (Path(uno.fileUrlToSystemPath(paths.UserConfig)) / REL).with_name("librestats-tab.json")
+            if backup.is_file():
+                restore_mode = json.loads(backup.read_text(encoding="utf-8")).get("mode", "tab")
+        except (OSError, ValueError, AttributeError):
+            pass
+        if restore_mode in ("labels", "tab"):
+            label = "Restaurer la disposition des onglets…" if language == "fr" else "Restore saved tab layout…"
+            popup.insertSeparator(popup.getItemCount())
+            popup.insertItem(len(actions)+1, label, 0, popup.getItemCount())
+            actions[len(actions)+1] = "restore_layout"
     frame = context.getDocument().CurrentController.Frame
     parent = frame.ContainerWindow
     rect = uno.createUnoStruct("com.sun.star.awt.Rectangle")
@@ -63,5 +78,8 @@ def show(context, key):
         helper = ctx.ServiceManager.createInstanceWithContext("com.sun.star.frame.DispatchHelper",ctx)
         helper.executeDispatch(frame, ".uno:Menubar", "", 0, ())
         return
+    if actions.get(choice) == "restore_layout":
+        from librestats.ui.notebook import configure_tab
+        return invoke(context, configure_tab, restore_mode)
     if choice in actions:
         return dispatch(context, actions[choice])

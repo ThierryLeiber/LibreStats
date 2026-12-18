@@ -57,7 +57,7 @@ def scientific_setup(*args):
 
         add, peer = _make_dialog(
             doc,
-            tr('LibreStats — Environnement scientifique', 'LibreStats — Scientific environment'),
+            tr('LibreStats — Bibliothèques Python', 'LibreStats — Python libraries'),
             340,
             192,
         )
@@ -117,8 +117,8 @@ def scientific_setup(*args):
             if any("mixed runtime" in str(info.get("error")) for info in status.values()):
                 message = tr("Fermez complètement LibreOffice puis redémarrez.", "Close LibreOffice completely and restart.")
             else:
-                message = tr("Ouvrez « Localiser / réparer / supprimer… » pour réparer LibreStats.",
-                             "Use “Locate / repair / remove…” to repair LibreStats.")
+                message = tr("Ouvrez « Gérer les bibliothèques Python… » pour réparer LibreStats.",
+                             "Use “Manage Python libraries…” to repair LibreStats.")
         else:
             message = tr("Installation indisponible. Vérifiez le diagnostic et Python 64 bits (3.10+).",
                          "Installation unavailable. Check diagnostics and 64-bit Python (3.10+).")
@@ -384,11 +384,11 @@ def manage_runtime(*args):
         _message(str(exc), True)
 
 
-def notebook_tab(*args):
-    from librestats.ui.notebook import configure_tab
-    configure_tab()
+def exemple(*args):
+    from .examples import exemple as create_example
+    return create_example(*args)
 
 
-def extension_labels(*args):
-    from librestats.ui.notebook import configure_tab
-    configure_tab("labels")
+def diagnostic(*args):
+    from .examples import diagnostic as show_diagnostic
+    return show_diagnostic(*args)

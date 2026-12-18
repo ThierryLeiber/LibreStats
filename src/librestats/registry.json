@@ -249,10 +249,20 @@
     ]
   },
   {
-    "module": "examples",
+    "module": "setup",
     "fr": "Configuration",
-    "en": "Configuration",
+    "en": "Settings",
     "commands": [
+      {
+        "id": "scientific_setup",
+        "fr": "Vérifier ou installer les bibliothèques Python…",
+        "en": "Check or install Python libraries…"
+      },
+      {
+        "id": "manage_runtime",
+        "fr": "Gérer les bibliothèques Python…",
+        "en": "Manage Python libraries…"
+      },
       {
         "id": "exemple",
         "fr": "Données de démonstration",
@@ -262,33 +272,6 @@
         "id": "diagnostic",
         "fr": "Diagnostic / À propos",
         "en": "Diagnostics / About"
-      }
-    ]
-  },
-  {
-    "module": "setup",
-    "fr": "Environnement scientifique",
-    "en": "Scientific environment",
-    "commands": [
-      {
-        "id": "extension_labels",
-        "fr": "Restaurer la disposition antérieure à l’alpha 6.5…",
-        "en": "Restore layout from before alpha 6.5…"
-      },
-      {
-        "id": "scientific_setup",
-        "fr": "Assistant de configuration…",
-        "en": "Setup wizard…"
-      },
-      {
-        "id": "manage_runtime",
-        "fr": "Localiser / réparer / supprimer…",
-        "en": "Locate / repair / remove…"
-      },
-      {
-        "id": "notebook_tab",
-        "fr": "Ajouter ou retirer l’onglet LibreStats…",
-        "en": "Add or remove the LibreStats tab…"
       }
     ]
   }
